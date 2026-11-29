@@ -1,5 +1,173 @@
 [
   {
+    "hash": "cc5e425ce9a2ef7b19b7a57d5394b4f5779c5a72",
+    "short": "cc5e425c",
+    "author": "Shreeyans Dodda <shreeyans21@gmail.com>",
+    "date": "2026-11-29T16:13:46Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/cc5e425ce9a2ef7b19b7a57d5394b4f5779c5a72",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/cc5e425ce9a2ef7b19b7a57d5394b4f5779c5a72.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/cc5e425ce9a2ef7b19b7a57d5394b4f5779c5a72.tar.gz"
+      }
+    ],
+    "message": "Bump history update depth when static eval did not foresee the best value\n\nWhen the static eval is at or below the final best value, the best move found was a surprise, so update the histories with `depth + 1`. Ported from Stormphrax, Viridithas and Alexandria (PlentyChess has a variant).\n\nPassed STC:\nLLR: 2.94 (-2.94,2.94) <0.00,2.00>\nTotal: 212384 W: 53092 L: 52543 D: 106749\nPtnml(0-2): 181, 24447, 56384, 25002, 178\nhttps://tests.stockfishchess.org/tests/view/6b0882fe9f65cf9079e25fdb\n\nPassed LTC:\nLLR: 2.94 (-2.94,2.94) <0.50,2.50>\nTotal: 136572 W: 34478 L: 33976 D: 68118\nPtnml(0-2): 9, 13927, 39911, 14431, 8\nhttps://tests.stockfishchess.org/tests/view/6b0b2ee79f65cf9079e273e0\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7373\n\nBench: 1537832\n",
+    "subject": "Bump history update depth when static eval did not foresee the best value"
+  },
+  {
+    "hash": "acfa0bb74abf66fcd9c0738a17639a60ac18de66",
+    "short": "acfa0bb7",
+    "author": "mstembera <5421953+mstembera@users.noreply.github.com>",
+    "date": "2026-11-29T16:13:23Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/acfa0bb74abf66fcd9c0738a17639a60ac18de66",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/acfa0bb74abf66fcd9c0738a17639a60ac18de66.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/acfa0bb74abf66fcd9c0738a17639a60ac18de66.tar.gz"
+      }
+    ],
+    "message": "Simplify partial_insertion_sort() and MoveSorter\n\nSTC: https://tests.stockfishchess.org/tests/view/6b08b7fa9f65cf9079e26054\nLLR: 2.93 (-2.94,2.94) <-1.75,0.25>\nTotal: 99296 W: 24752 L: 24608 D: 49936\nPtnml(0-2): 87, 11431, 26466, 11579, 85\n\nLTC: https://tests.stockfishchess.org/tests/view/6b0a8e169f65cf9079e2672d\nLLR: 2.94 (-2.94,2.94) <-1.75,0.25>\nTotal: 89286 W: 22296 L: 22151 D: 44839\nPtnml(0-2): 11, 9114, 26252, 9251, 15\n\nSimplify sort. Also if the first move is below `limit` we no longer sort it.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7372\n\nBench: 1422839\n",
+    "subject": "Simplify partial_insertion_sort() and MoveSorter"
+  },
+  {
+    "hash": "eb0403f1dc95594979ba25f6c7a1b75bd30607c1",
+    "short": "eb0403f1",
+    "author": "mstembera <5421953+mstembera@users.noreply.github.com>",
+    "date": "2026-11-29T16:12:50Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/eb0403f1dc95594979ba25f6c7a1b75bd30607c1",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/eb0403f1dc95594979ba25f6c7a1b75bd30607c1.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/eb0403f1dc95594979ba25f6c7a1b75bd30607c1.tar.gz"
+      }
+    ],
+    "message": "Subdivide capture history by attacked to\n\nSTC: https://tests.stockfishchess.org/tests/view/6af900c58e7fb2e78bc1d77c\nLLR: 2.97 (-2.94,2.94) <0.00,2.00>\nTotal: 176448 W: 45283 L: 44782 D: 86383\nPtnml(0-2): 188, 20149, 47041, 20666, 180\n\nLTC: https://tests.stockfishchess.org/tests/view/6afe068e2ff81bd6a6344250\nLLR: 2.94 (-2.94,2.94) <0.50,2.50>\nTotal: 457380 W: 118524 L: 117389 D: 221467\nPtnml(0-2): 78, 46838, 133710, 47999, 65\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7371\n\nBench: 1519946\n",
+    "subject": "Subdivide capture history by attacked to"
+  },
+  {
+    "hash": "6d8ba9517ad9aca408bef8e10b921492d098f63e",
+    "short": "6d8ba951",
+    "author": "mstembera <5421953+mstembera@users.noreply.github.com>",
+    "date": "2026-11-28T20:47:22Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/6d8ba9517ad9aca408bef8e10b921492d098f63e",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/6d8ba9517ad9aca408bef8e10b921492d098f63e.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/6d8ba9517ad9aca408bef8e10b921492d098f63e.tar.gz"
+      }
+    ],
+    "message": "Shrink sliding attack tables and reuse diagonal masks\n\nSTC: https://tests.stockfishchess.org/tests/view/6b082edd9f65cf9079e25ef7\nLLR: 2.95 (-2.94,2.94) <-1.75,0.25>\nTotal: 142048 W: 35780 L: 35685 D: 70583\nPtnml(0-2): 118, 14620, 41442, 14737, 107\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7368\n\nNo functional change\n",
+    "subject": "Shrink sliding attack tables and reuse diagonal masks"
+  },
+  {
+    "hash": "480f76fd966a5253e970f9eb5f232165bc53c8a3",
+    "short": "480f76fd",
+    "author": "FauziAkram <fauzi.dabat@hotmail.com>",
+    "date": "2026-11-28T20:46:58Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/480f76fd966a5253e970f9eb5f232165bc53c8a3",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/480f76fd966a5253e970f9eb5f232165bc53c8a3.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/480f76fd966a5253e970f9eb5f232165bc53c8a3.tar.gz"
+      }
+    ],
+    "message": "Unify pawn_single_push_bb with pawn_push\n\nWe already define pawn_push(Color c) which returns c == WHITE ? NORTH : SOUTH\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7367\n\nNo functional change\n",
+    "subject": "Unify pawn_single_push_bb with pawn_push"
+  },
+  {
+    "hash": "ef09b98c62b649d0a6b588a3d8ad63e68d3f5aad",
+    "short": "ef09b98c",
+    "author": "Robert Nurnberg @ elitebook <28635489+robertnurnberg@users.noreply.github.com>",
+    "date": "2026-11-28T20:46:31Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/ef09b98c62b649d0a6b588a3d8ad63e68d3f5aad",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/ef09b98c62b649d0a6b588a3d8ad63e68d3f5aad.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/ef09b98c62b649d0a6b588a3d8ad63e68d3f5aad.tar.gz"
+      }
+    ],
+    "message": "Prevent 1-move PVs for completed iterations\n\nDue to various depth reductions, master may search a root move with depth=0, leading to qsearch returning a stand-pat score without adding a child PV.\n\nThis PR ensures root moves are searched with at least depth 1 when rootDepth >= 2. Fixes #7326.\n\nPassed STC non-reg:\nLLR: 2.94 (-2.94,2.94) <-1.75,0.25>\nTotal: 109760 W: 27642 L: 27509 D: 54609\nPtnml(0-2): 119, 12491, 29525, 12628, 117\nhttps://tests.stockfishchess.org/tests/view/6b006d9b2ff81bd6a63445e7\n\nPassed LTC non-reg:\nLLR: 2.94 (-2.94,2.94) <-1.75,0.25>\nTotal: 220362 W: 56904 L: 56888 D: 106570\nPtnml(0-2): 25, 22532, 65051, 22548, 25\nhttps://tests.stockfishchess.org/tests/view/6b02a6ccb9d0e035d605fd3c\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7366\n\nBench: 1664096\n",
+    "subject": "Prevent 1-move PVs for completed iterations"
+  },
+  {
+    "hash": "8f523c51fe812130e6571d950a6574c85cb8d5ef",
+    "short": "8f523c51",
+    "author": "SanityEclipse000 <maksym.nikbakht@gmail.com>",
+    "date": "2026-11-28T20:46:08Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/8f523c51fe812130e6571d950a6574c85cb8d5ef",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/8f523c51fe812130e6571d950a6574c85cb8d5ef.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/8f523c51fe812130e6571d950a6574c85cb8d5ef.tar.gz"
+      }
+    ],
+    "message": "Remove dead en passant check in evasion generation\n\ngenerate_pawn_moves() skips en passant in evasions when the square the\npushed pawn came from is in the target mask (\"an en passant capture\ncannot resolve a discovered check\"). That can't happen anymore.\n\ndo_move() only sets the ep square when the double push gives no\ndiscovered check (noDiscovery, since 2321cf2f), and set() only keeps it\nwhen some ep capture leaves the king safe. So with an ep square set and\na single check, the checker is the pushed pawn itself: target is just\nthat pawn's square and never contains the square behind the ep square.\n\nChecked with an abort on the condition: never hit in 833M perft nodes\n(the 6 standard positions plus 7 ep / discovered check ones) and 7M\nsearch nodes over 4800 positions from games. Perft numbers unchanged.\n\nFound with the help of Claude Code, checked and measured by me.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7363\n\nNo functional change\n",
+    "subject": "Remove dead en passant check in evasion generation"
+  },
+  {
+    "hash": "e24209a6d299585d424c3ffe7a5b0b3210cbc0ca",
+    "short": "e24209a6",
+    "author": "mstembera <5421953+mstembera@users.noreply.github.com>",
+    "date": "2026-11-28T20:45:25Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/e24209a6d299585d424c3ffe7a5b0b3210cbc0ca",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/e24209a6d299585d424c3ffe7a5b0b3210cbc0ca.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/e24209a6d299585d424c3ffe7a5b0b3210cbc0ca.tar.gz"
+      }
+    ],
+    "message": "Move build scratch files from src to src\\temp_builds\n\nThis is an attempt at keeping the src directory clean.\n\nAfter https://github.com/official-stockfish/Stockfish/pull/7349 I noticed more temporary files, these are now moved to a sub-directory.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7361\n\nNo functional change\n",
+    "subject": "Move build scratch files from src to src\\temp_builds"
+  },
+  {
     "hash": "7a41728ab05c68e2d3028813ed0d5e2c027fa9d6",
     "short": "7a41728a",
     "author": "FauziAkram <fauzi.dabat@hotmail.com>",
