@@ -1,5 +1,68 @@
 [
   {
+    "hash": "6808f7816c2a8299804e38aabcb023421e681213",
+    "short": "6808f781",
+    "author": "Disservin <disservin.social@gmail.com>",
+    "date": "2026-11-30T12:15:16Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/6808f7816c2a8299804e38aabcb023421e681213",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/6808f7816c2a8299804e38aabcb023421e681213.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/6808f7816c2a8299804e38aabcb023421e681213.tar.gz"
+      }
+    ],
+    "message": "Update default net to nn-cffaa7088d7d.nnue\n\nUpdate out-scaling & out-offset\n\nFailed STC:\nhttps://tests.stockfishchess.org/tests/view/6b093aca9f65cf9079e2612c\nLLR: -2.93 (-2.94,2.94) <0.00,2.00>\nTotal: 63776 W: 15886 L: 16048 D: 31842\nPtnml(0-2): 91, 7596, 16660, 7466, 75\n\nPassed LTC:\nhttps://tests.stockfishchess.org/tests/view/6b0a4ad39f65cf9079e2668b\nLLR: 2.96 (-2.94,2.94) <0.50,2.50>\nTotal: 129360 W: 32740 L: 32248 D: 64372\nPtnml(0-2): 20, 13294, 37555, 13796, 15\n\nPassed VLTC:\nhttps://tests.stockfishchess.org/tests/view/6b0c340d9f65cf9079e27592\nLLR: 2.95 (-2.94,2.94) <0.00,2.00>\nTotal: 29584 W: 7597 L: 7338 D: 14649\nPtnml(0-2): 2, 2641, 9246, 2902, 1\n\nNettest PR:\nhttps://github.com/vondele/nettest/pull/635\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7375\n\nBench: 1436418\n",
+    "subject": "Update default net to nn-cffaa7088d7d.nnue"
+  },
+  {
+    "hash": "39a2bc72f9aee59900c6cb8c37c5c7868517e99b",
+    "short": "39a2bc72",
+    "author": "Penne_Ponne <penneponne@users.noreply.github.com>",
+    "date": "2026-11-30T12:14:32Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/39a2bc72f9aee59900c6cb8c37c5c7868517e99b",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/39a2bc72f9aee59900c6cb8c37c5c7868517e99b.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/39a2bc72f9aee59900c6cb8c37c5c7868517e99b.tar.gz"
+      }
+    ],
+    "message": "Skip LMR adjustments at depth 1 in non-PV nodes\n\nAt depth 1 in non-PV nodes, the reduction computed in Step 18 is never used.\nThe reduced LMR search needs depth >= 2. The full-depth search in Step 19 is\ncalled with newDepth - (r > ...), and newDepth <= 0 here, so it always goes\nto qsearch whatever r is. ss->statScore is read only by a child that runs\nsearch(), and here the child is always a qsearch node. So skip the\ncomputation in that case.\n\nPassed STC:\nLLR: 2.93 (-2.94,2.94) <0.00,2.00>\nTotal: 185600 W: 47360 L: 46877 D: 91363\nPtnml(0-2): 170, 18974, 54042, 19431, 183\nhttps://tests.stockfishchess.org/tests/view/6b071a749f65cf9079e25bcd\n\nThe test ran on 3e8fde75. Rebased on the current master, bench is unchanged.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7376\n\nNo functional change\n",
+    "subject": "Skip LMR adjustments at depth 1 in non-PV nodes"
+  },
+  {
+    "hash": "14708a2b000febc6c01ab7ee989aef77fc16483f",
+    "short": "14708a2b",
+    "author": "robbiebusinessacc <65429016+robbiebusinessacc@users.noreply.github.com>",
+    "date": "2026-11-30T12:14:01Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/14708a2b000febc6c01ab7ee989aef77fc16483f",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/14708a2b000febc6c01ab7ee989aef77fc16483f.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/14708a2b000febc6c01ab7ee989aef77fc16483f.tar.gz"
+      }
+    ],
+    "message": "Remove an implied condition in update_all_stats\n\nprevSq is SQ_NONE only when the previous move was a null move or at the root sentinel. In both cases (ss - 1)->moveCount is 0, because a null move is made after Step 1 resets moveCount and before the move loop, and the root sentinel frame is never searched. Since 1 + ttHit >= 1, the remaining condition is already false, so the check is redundant.\n\nPassed non-regression STC, tested together with the parent node futility simplification that has since been merged as #7322: https://tests.stockfishchess.org/tests/view/6afb6f598e7fb2e78bc1db97\nLLR: 2.96 (-2.94,2.94) <-1.75,0.25>\nTotal: 260128 W: 65788 L: 65810 D: 128530\nPtnml(0-2): 246, 27247, 75091, 27243, 237\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7374\n\nNo functional change\n",
+    "subject": "Remove an implied condition in update_all_stats"
+  },
+  {
     "hash": "cc5e425ce9a2ef7b19b7a57d5394b4f5779c5a72",
     "short": "cc5e425c",
     "author": "Shreeyans Dodda <shreeyans21@gmail.com>",
