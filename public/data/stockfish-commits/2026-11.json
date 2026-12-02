@@ -2,6 +2,27 @@
   "month": "2026-11",
   "commits": [
     {
+      "hash": "96b1f64ec4b4bf725e6e5443fe99d14bac003f81",
+      "short": "96b1f64e",
+      "author": "AnvilFx <348530786+AnvilFx@users.noreply.github.com>",
+      "date": "2026-11-30T21:43:11Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/96b1f64ec4b4bf725e6e5443fe99d14bac003f81",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/96b1f64ec4b4bf725e6e5443fe99d14bac003f81.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/96b1f64ec4b4bf725e6e5443fe99d14bac003f81.tar.gz"
+        }
+      ],
+      "message": "Reduce depth after a near-miss null move search\n\nIf the null move search fails low by less than 57, a real move is likely\nto hold beta, so the rest of the node is searched one ply shallower.\n\nThe null move condition is retuned alongside (eval base 390 -> 368,\ndepth factor 13 -> 14), from a joint SPSA of the null move constants\nwith the new margin.\n\nThe idea comes from the Anvil chess engine, where it is called nearnull:\nhttps://github.com/AnvilFx/anvil-chess\n\nPassed STC:\nLLR: 2.93 (-2.94,2.94) <0.00,2.00>\nTotal: 27264 W: 6932 L: 6644 D: 13688\nPtnml(0-2): 30, 3016, 7250, 3308, 28\nhttps://tests.stockfishchess.org/tests/view/6b0ce7689f65cf9079e278be\n\nPassed LTC:\nLLR: 2.95 (-2.94,2.94) <0.50,2.50>\nTotal: 37152 W: 9529 L: 9223 D: 18400\nPtnml(0-2): 2, 3688, 10892, 3990, 4\nhttps://tests.stockfishchess.org/tests/view/6b0d75949f65cf9079e27a23\n\nRelated earlier work: sg tested reducing depth after any null move fail\nlow (nmp_fail), and Peregrine tested a larger LMR reduction when the\nnull move search lands just below beta (nullReduction):\nhttps://tests.stockfishchess.org/tests/view/6a881c625b1b38ebda865031\nhttps://tests.stockfishchess.org/tests/view/6547fc6d136acbc573527223\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7377\n\nBench: 1473344\n",
+      "subject": "Reduce depth after a near-miss null move search"
+    },
+    {
       "hash": "6808f7816c2a8299804e38aabcb023421e681213",
       "short": "6808f781",
       "author": "Disservin <disservin.social@gmail.com>",
