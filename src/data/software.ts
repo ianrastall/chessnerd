@@ -4,12 +4,14 @@ export interface Software {
   description: string;
   platforms: string[];
   access: string;
+  /** Current release as published by the project, with its month where known. */
+  release?: string;
   availability?: string;
   links: SoftwareLink[];
 }
 export interface SoftwareGroup { id: string; name: string; description: string; items: Software[]; }
 
-// Project websites and public release assets checked 16 November 2026.
+// Project websites and public release assets checked 4 December 2026.
 // Keep descriptions about supported tasks; release availability is separate.
 export const softwareGroups: SoftwareGroup[] = [
   {
@@ -91,12 +93,12 @@ export const softwareGroups: SoftwareGroup[] = [
   {
     id: 'databases', name: 'Databases & game analysis', description: 'Store, search, annotate and analyse game collections.',
     items: [
-      { name: 'ChessBase', platforms: ['Windows'], access: 'Commercial', description: 'Manage game databases, search positions and players, prepare against opponents and analyse with engines.', links: [{ label: 'Website', url: 'https://shop.chessbase.com/en/categories/chessbase' }] },
-      { name: 'SCID', platforms: ['Windows', 'macOS', 'Linux'], access: 'Free / Open source', description: 'Maintain large game databases, search positions and headers, explore opening trees and generate player reports.', links: [{ label: 'Website', url: 'https://scid.sourceforge.net/' }] },
-      { name: 'Scid vs. PC', platforms: ['Windows', 'macOS', 'Linux'], access: 'Free / Open source', description: 'A separate SCID fork with database searches, opening and player reports, engine analysis, game play and engine tournaments.', links: [{ label: 'Website', url: 'https://scidvspc.sourceforge.net/' }] },
-      { name: 'ChessX', platforms: ['Windows', 'macOS', 'Linux'], access: 'Free / Open source', description: 'Browse and edit PGN databases, remove duplicates, search by position or text, explore opening trees and analyse with UCI engines.', links: [{ label: 'Website', url: 'https://chessx.sourceforge.io/' }] },
-      { name: 'En Croissant', platforms: ['Windows', 'macOS', 'Linux'], access: 'Free / Open source', description: 'Import games from Lichess and Chess.com, manage databases and engines, and review engine analysis reports. Browser extensions can open completed games in the desktop app.', links: [{ label: 'Website', url: 'https://encroissant.org/' }, { label: 'Downloads', url: 'https://encroissant.org/download' }] },
-      { name: 'HIARCS Chess Explorer', platforms: ['Windows', 'macOS'], access: 'Commercial', description: 'Combine PGN databases, opening preparation, engine analysis and adjustable-strength computer opponents. The Pro edition also reads ChessBase databases.', links: [{ label: 'Chess Explorer', url: 'https://www.hiarcs.com/chess-explorer.html' }, { label: 'Chess Explorer Pro', url: 'https://www.hiarcs.com/chess-explorer-pro.html' }] },
+      { name: 'ChessBase', platforms: ['Windows'], access: 'Commercial', release: "ChessBase '27, November 2026", description: 'Manage game databases, search positions and players, prepare against opponents and analyse with engines. Version 27 adds an assistant that answers questions about the current position, a coach mode with shared boards and faster searches and imports.', availability: 'Sold as the program alone or in packages with the Mega or Premium database. ChessBase for Mac is a separate subscription product.', links: [{ label: "ChessBase '27", url: 'https://shop.chessbase.com/en/products/chessbase_27_program_only' }, { label: 'All editions', url: 'https://shop.chessbase.com/en/categories/chessbase' }] },
+      { name: 'SCID', platforms: ['Windows', 'macOS', 'Linux'], access: 'Free / Open source', release: '5.2, March 2026', description: 'Maintain large game databases, search positions and headers, explore opening trees and generate player reports.', links: [{ label: 'Website', url: 'https://scid.sourceforge.net/' }] },
+      { name: 'Scid vs. PC', platforms: ['Windows', 'macOS', 'Linux'], access: 'Free / Open source', release: '4.27', description: 'A separate SCID fork with database searches, opening and player reports, an opening trainer, engine analysis, game play and engine tournaments.', links: [{ label: 'Website', url: 'https://scidvspc.sourceforge.net/' }] },
+      { name: 'ChessX', platforms: ['Windows', 'macOS', 'Linux'], access: 'Free / Open source', description: 'Browse and edit PGN databases, remove duplicates, search by position or text, explore opening trees and analyse with UCI engines. Includes a move reader for visually impaired users.', links: [{ label: 'Website', url: 'https://chessx.sourceforge.io/' }] },
+      { name: 'En Croissant', platforms: ['Windows', 'macOS', 'Linux'], access: 'Free / Open source', release: '0.16.1, November 2026', description: 'Import games from Lichess and Chess.com, manage databases and engines, and review engine analysis reports. Browser extensions can open completed games in the desktop app.', links: [{ label: 'Website', url: 'https://encroissant.org/' }, { label: 'Downloads', url: 'https://encroissant.org/download' }] },
+      { name: 'HIARCS Chess Explorer', platforms: ['Windows', 'macOS'], access: 'Commercial', release: 'Chess Explorer 1.15 and Pro 1.6, November 2026', description: 'Combine PGN databases, opening preparation, engine analysis and adjustable-strength computer opponents. The Pro edition also reads ChessBase databases.', links: [{ label: 'Chess Explorer', url: 'https://www.hiarcs.com/chess-explorer.html' }, { label: 'Chess Explorer Pro', url: 'https://www.hiarcs.com/chess-explorer-pro.html' }] },
       {
         name: 'PGNBase', platforms: ['Web'], access: 'Free + paid features',
         description: 'Search a database of over-the-board master games by player, position, opening or event, and keep your own databases of games imported from Chess.com, Lichess or PGN files. Build opening trees, review games with Stockfish in the browser and share databases.',
@@ -108,8 +110,8 @@ export const softwareGroups: SoftwareGroup[] = [
         description: 'Review public, finished Chess.com and Lichess games with Stockfish in Claude or ChatGPT. Explore key positions on an interactive board, ask follow-up questions and practise mistakes from your own games.',
         availability: 'By Chals AI. Seven-day trial without a card.',
         links: [
-          { label: 'Website', url: 'https://thechesscoach.netlify.app/' },
-          { label: 'Knight fork game review', url: 'https://thechesscoach.netlify.app/journey/week-2026-w13/' }
+          { label: 'Website', url: 'https://thechesscoach.app/' },
+          { label: 'Knight fork game review', url: 'https://thechesscoach.app/journey/week-2026-w13/' }
         ]
       }
     ]
@@ -117,12 +119,12 @@ export const softwareGroups: SoftwareGroup[] = [
   {
     id: 'interfaces', name: 'Engine interfaces & testing', description: 'Run engines for analysis, game play, matches and automated tournaments.',
     items: [
-      { name: 'Cute Chess', platforms: ['Windows', 'macOS', 'Linux'], access: 'Free / Open source', description: 'Run engine matches and tournaments through a graphical interface or automate testing with cutechess-cli.', links: [{ label: 'Website', url: 'https://cutechess.com/' }, { label: 'Source and releases', url: 'https://github.com/cutechess/cutechess' }] },
+      { name: 'Cute Chess', platforms: ['Windows', 'macOS', 'Linux'], access: 'Free / Open source', release: '1.5.1, June 2026', description: 'Run engine matches and tournaments through a graphical interface or automate testing with cutechess-cli.', links: [{ label: 'Website', url: 'https://cutechess.com/' }, { label: 'Source and releases', url: 'https://github.com/cutechess/cutechess' }] },
       { name: 'Arena', platforms: ['Windows', 'Linux'], access: 'Freeware', description: 'Load UCI and WinBoard engines for analysis, computer opponents and engine tournaments.', links: [{ label: 'Website (HTTP)', url: 'http://www.playwitharena.de/' }] },
       { name: 'BanksiaGUI', platforms: ['Windows', 'macOS', 'Linux'], access: 'Freeware', description: 'Manage engines, games, opening books and databases; run tournaments and analyse positions or games.', links: [{ label: 'Website', url: 'https://banksiagui.com/' }] },
-      { name: 'Nibbler', platforms: ['Windows', 'macOS', 'Linux'], access: 'Free / Open source', description: 'Analyse positions interactively with Lc0 or other UCI engines, including directing the engine to investigate particular moves.', links: [{ label: 'Source and releases', url: 'https://github.com/rooklift/nibbler' }] },
+      { name: 'Nibbler', platforms: ['Windows', 'macOS', 'Linux'], access: 'Free / Open source', release: '2.5.8, March 2026', description: 'Analyse positions interactively with Lc0 or other UCI engines, including directing the engine to investigate particular moves.', links: [{ label: 'Source and releases', url: 'https://github.com/rooklift/nibbler' }] },
       { name: 'XBoard / WinBoard', platforms: ['Windows', 'Linux'], access: 'Free / Open source', description: 'Use a graphical board with chess engines, saved PGNs and chess servers. Supports many chess variants; WinBoard is the Windows port.', links: [{ label: 'Website', url: 'https://www.gnu.org/software/xboard/' }] },
-      { name: 'Shredder', platforms: ['Windows', 'macOS', 'Linux'], access: 'Commercial', description: 'Play against an adjustable-strength engine, analyse games and practise positions. Desktop editions are separate from its browser and mobile tools.', links: [{ label: 'Website', url: 'https://www.shredderchess.com/' }] }
+      { name: 'Shredder', platforms: ['Windows', 'macOS', 'Linux', 'iOS', 'Android'], access: 'Commercial', release: 'Shredder 14 and Deep Shredder 14', description: 'Play against an adjustable-strength engine, analyse games and practise positions. Shredder 14 uses a neural-network engine and supports x64 and ARM64. Desktop editions are separate from the mobile apps.', availability: 'Shredder Classic 6 has a 30-day demo.', links: [{ label: 'Website', url: 'https://www.shredderchess.com/' }] }
     ]
   },
   {
@@ -139,36 +141,36 @@ export const softwareGroups: SoftwareGroup[] = [
   {
     id: 'pgn', name: 'PGN utilities & image recognition', description: 'Filter game files and convert diagrams or scoresheets into usable chess data.',
     items: [
-      { name: 'pgn-extract', platforms: ['Windows', 'macOS', 'Linux'], access: 'Free / Open source', description: 'Search, filter, deduplicate and reformat PGN files from the command line. Selection criteria include headers, move sequences, positions and material.', links: [{ label: 'Website and downloads', url: 'https://www.cs.kent.ac.uk/people/staff/djb/pgn-extract/' }] },
-      { name: 'ScanChess', platforms: ['Web'], access: 'Free tools + paid scanning', description: 'Convert board images to FEN and handwritten scoresheets to PGN, with review before export. Scan a full round of scoresheets or use the browser extension to capture diagrams.', links: [{ label: 'Website', url: 'https://scanchess.com/' }] },
+      { name: 'pgn-extract', platforms: ['Windows', 'macOS', 'Linux'], access: 'Free / Open source', release: '26-08, November 2026', description: 'Search, filter, deduplicate and reformat PGN files from the command line. Selection criteria include headers, move sequences, positions and material.', links: [{ label: 'Website and downloads', url: 'https://www.cs.kent.ac.uk/people/staff/djb/pgn-extract/' }] },
+      { name: 'ScanChess', platforms: ['Web'], access: 'Free tools + paid scanning', description: 'Convert board images to FEN and handwritten scoresheets to PGN, with review before export. Scan a full round of scoresheets or use the browser extension to capture diagrams. Stockfish analysis and most PGN tools are free.', availability: 'Scanning uses credits. New accounts receive 10 free credits.', links: [{ label: 'Website', url: 'https://scanchess.com/' }] },
       { name: 'Chessvision.ai', platforms: ['Web', 'iOS', 'Android'], access: 'Free + paid products', description: 'Scan chess diagrams with a browser extension or mobile app. Save positions to the Library or use the separate eBook Reader to analyse diagrams in chess PDFs.', links: [{ label: 'Website', url: 'https://chessvision.ai/' }, { label: 'Mobile apps', url: 'https://chessvision.ai/mobile/' }] }
     ]
   },
   {
     id: 'engines', name: 'Chess engines & human-style models', description: 'Analysis engines and models to use with a compatible interface. See Engine releases for a larger engine list.',
     items: [
-      { name: 'Stockfish', platforms: ['Windows', 'macOS', 'Linux', 'Android'], access: 'Free / Open source', description: 'A UCI chess engine for CPU-based analysis and game play. Choose a build compatible with your processor and load it in an engine interface.', links: [{ label: 'Website', url: 'https://stockfishchess.org/' }, { label: 'Engine downloads', url: 'https://stockfishchess.org/download/' }] },
-      { name: 'Leela Chess Zero (Lc0)', platforms: ['Windows', 'macOS', 'Linux'], access: 'Free / Open source', description: 'A neural-network chess engine with several hardware backends. Use a compatible network and engine interface, and choose a backend for your CPU or GPU.', links: [{ label: 'Website', url: 'https://lczero.org/' }, { label: 'Engine downloads', url: 'https://lczero.org/play/download/' }] },
+      { name: 'Stockfish', platforms: ['Windows', 'macOS', 'Linux', 'Android'], access: 'Free / Open source', release: 'Stockfish 19, September 2026', description: 'A UCI chess engine for CPU-based analysis and game play. The standard downloads detect the processor features they can use. Load the engine in an engine interface.', links: [{ label: 'Website', url: 'https://stockfishchess.org/' }, { label: 'Engine downloads', url: 'https://stockfishchess.org/download/' }] },
+      { name: 'Leela Chess Zero (Lc0)', platforms: ['Windows', 'macOS', 'Linux', 'Android'], access: 'Free / Open source', release: '0.32.1, November 2025', description: 'A neural-network chess engine with several hardware backends. Use a compatible network and engine interface, and choose a backend for your CPU or GPU.', links: [{ label: 'Website', url: 'https://lczero.org/' }, { label: 'Engine downloads', url: 'https://lczero.org/play/download/' }] },
       { name: 'Maia', platforms: ['Web'], access: 'Free online play', description: 'Human-style chess models trained to predict moves by players at different rating levels. The project offers browser play, analysis and training tools.', links: [{ label: 'Website', url: 'https://www.maiachess.com/' }] },
-      { name: 'Fairy-Stockfish', platforms: ['Windows', 'macOS', 'Linux'], access: 'Free / Open source', description: 'A Stockfish-derived engine for chess variants, including user-defined rules through configuration files. Requires a compatible variant interface.', links: [{ label: 'Website', url: 'https://fairy-stockfish.github.io/' }] }
+      { name: 'Fairy-Stockfish', platforms: ['Windows', 'macOS', 'Linux'], access: 'Free / Open source', release: '14, September 2021', description: 'A Stockfish-derived engine for chess variants, including user-defined rules through configuration files. Requires a compatible variant interface.', links: [{ label: 'Website', url: 'https://fairy-stockfish.github.io/' }] }
     ]
   },
   {
     id: 'tournaments', name: 'Tournament administration', description: 'Register players, make pairings and publish standings.',
     items: [
-      { name: 'Swiss-Manager', platforms: ['Windows'], access: 'Commercial', description: 'Administer individual and team tournaments using Swiss or round-robin pairings, with results and standings publication.', links: [{ label: 'Website', url: 'https://swiss-manager.at/' }] },
-      { name: 'Vega', platforms: ['Windows', 'macOS', 'Linux'], access: 'Free + licensed editions', description: 'Manage tournament entries, pairings, results and crosstables. The Linux edition is free. Free Windows and macOS editions have event-size limits.', links: [{ label: 'Website', url: 'https://www.vegachess.com/' }, { label: 'Downloads and requirements', url: 'https://vegachess.com/v/download/index.html' }] }
+      { name: 'Swiss-Manager', platforms: ['Windows'], access: 'Commercial', release: 'Build 15.0.0.16, November 2026', description: 'Administer individual and team tournaments using Swiss or round-robin pairings, with results and standings publication.', availability: 'Runs as a demo until an installation code is entered. Rating-list updates are free.', links: [{ label: 'Website', url: 'https://swiss-manager.at/' }] },
+      { name: 'Vega', platforms: ['Windows', 'macOS', 'Linux'], access: 'Free + licensed editions', release: '12.1.5, August 2026', description: 'Manage tournament entries, pairings, results and crosstables. The Linux edition has no player or round limit. Free Windows and macOS editions handle up to 20 players.', availability: 'Users who publish on VegaResults.com need version 12.1.5.', links: [{ label: 'Website', url: 'https://www.vegachess.com/' }, { label: 'Downloads and requirements', url: 'https://vegachess.com/v/download/index.html' }] }
     ]
   },
   {
     id: 'development', name: 'Developer libraries & publishing', description: 'Components for writing chess software or displaying games on a website.',
     items: [
-      { name: 'python-chess', platforms: ['Library'], access: 'Free / Open source · GPL', description: 'Python move generation and validation, PGN parsing and writing, engine communication, opening-book reading and endgame tablebase probing.', links: [{ label: 'Documentation', url: 'https://python-chess.readthedocs.io/en/latest/' }] },
-      { name: 'chess.js', platforms: ['Library'], access: 'Free / Open source · BSD', description: 'TypeScript chess rules, move validation, PGN handling and game-end detection for browsers and Node.js. Does not provide an AI opponent.', links: [{ label: 'Source and documentation', url: 'https://github.com/jhlywa/chess.js' }] },
-      { name: 'shakmaty', platforms: ['Library'], access: 'Free / Open source · GPL', description: 'Rust chess and variant rules, legal move generation, notation and position handling, with related PGN and Syzygy crates.', links: [{ label: 'Source and documentation', url: 'https://github.com/niklasf/shakmaty' }] },
-      { name: 'Chessground', platforms: ['Library'], access: 'Free / Open source · GPL', description: 'An interactive chessboard component for browser applications, with drag-and-drop, premoves and annotations. Supply a separate rules library.', links: [{ label: 'Source and documentation', url: 'https://github.com/lichess-org/chessground' }] },
-      { name: 'Lichess PGN Viewer', platforms: ['Library'], access: 'Free / Open source · GPL', description: 'Embed a navigable PGN game viewer in a content page. Designed for displaying games rather than replacing a full analysis workspace.', links: [{ label: 'Source and documentation', url: 'https://github.com/lichess-org/pgn-viewer' }] },
-      { name: 'pgn4web', platforms: ['Library'], access: 'Free / Open source', description: 'Publish replayable PGN games on web pages using a JavaScript board and game-viewing tools.', links: [{ label: 'Project and downloads', url: 'https://sourceforge.net/projects/pgn4web/' }] }
+      { name: 'python-chess', platforms: ['Library'], access: 'Free / Open source · GPL', release: '1.11.2, February 2025; 2.0 in release candidate', description: 'Python move generation and validation, PGN parsing and writing, engine communication, opening-book reading and endgame tablebase probing.', links: [{ label: 'Documentation', url: 'https://python-chess.readthedocs.io/en/latest/' }] },
+      { name: 'chess.js', platforms: ['Library'], access: 'Free / Open source · BSD', release: '1.4.0, June 2025', description: 'TypeScript chess rules, move validation, PGN handling and game-end detection for browsers and Node.js. Does not provide an AI opponent.', links: [{ label: 'Source and documentation', url: 'https://github.com/jhlywa/chess.js' }] },
+      { name: 'shakmaty', platforms: ['Library'], access: 'Free / Open source · GPL', release: '0.30.3, November 2026', description: 'Rust chess and variant rules, legal move generation, notation and position handling, with related PGN and Syzygy crates.', links: [{ label: 'Source and documentation', url: 'https://github.com/niklasf/shakmaty' }] },
+      { name: 'Chessground', platforms: ['Library'], access: 'Free / Open source · GPL', release: '10.5.0, October 2026', description: 'An interactive chessboard component for browser applications, with drag-and-drop, premoves and annotations. Supply a separate rules library.', links: [{ label: 'Source and documentation', url: 'https://github.com/lichess-org/chessground' }] },
+      { name: 'Lichess PGN Viewer', platforms: ['Library'], access: 'Free / Open source · GPL', release: '2.7.3, October 2026', description: 'Embed a navigable PGN game viewer in a content page. Designed for displaying games rather than replacing a full analysis workspace.', links: [{ label: 'Source and documentation', url: 'https://github.com/lichess-org/pgn-viewer' }] },
+      { name: 'pgn4web', platforms: ['Library'], access: 'Free / Open source', release: '3.09', description: 'Publish replayable PGN games on web pages using a JavaScript board and game-viewing tools.', links: [{ label: 'Project and downloads', url: 'https://sourceforge.net/projects/pgn4web/' }] }
     ]
   }
 ];

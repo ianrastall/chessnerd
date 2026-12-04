@@ -18,7 +18,7 @@ const platforms = ['Windows', 'macOS', 'Linux', 'iOS', 'Android', 'Web', 'Librar
         <button type="reset" class="btn btn-secondary">Clear</button>
       </form>
 
-      <div class="catalogue-summary"><p id="software-count" role="status" aria-live="polite">{total} programs and libraries</p><p>Details checked <time datetime="2026-11-16">16 November 2026</time>.</p></div>
+      <div class="catalogue-summary"><p id="software-count" role="status" aria-live="polite">{total} programs and libraries</p><p>Details checked <time datetime="2026-12-04">4 December 2026</time>.</p></div>
       <nav class="software-categories" aria-label="Software categories">{softwareGroups.map(group => <a href={`#${group.id}`}>{group.name} <span>{group.items.length}</span></a>)}</nav>
       <p id="software-empty" hidden>No software matches these filters. Change the search or clear the filters.</p>
 
@@ -29,9 +29,10 @@ const platforms = ['Windows', 'macOS', 'Linux', 'iOS', 'Android', 'Web', 'Librar
           {group.id === 'engines' && <p class="section-link"><a href="/engines.html">Browse engine releases</a> · <a href="/stockfish-commits.html">Stockfish development commits</a></p>}
           <div class="software-list">
             {group.items.map(item => (
-              <article class="software-item" data-software-item data-category={group.id} data-platforms={item.platforms.join('|')} data-search={`${item.name} ${item.description} ${item.platforms.join(' ')} ${item.access} ${item.availability || ''} ${group.name}`.toLowerCase()}>
+              <article class="software-item" data-software-item data-category={group.id} data-platforms={item.platforms.join('|')} data-search={`${item.name} ${item.description} ${item.platforms.join(' ')} ${item.access} ${item.release || ''} ${item.availability || ''} ${group.name}`.toLowerCase()}>
                 <h3>{item.name}</h3>
                 <p class="software-meta">{item.platforms.join(' / ')} <span aria-hidden="true">·</span> {item.access}</p>
+                {item.release && <p class="software-release">Current release: {item.release}</p>}
                 <p class="software-description">{item.description}</p>
                 {item.availability && <p class="software-availability">{item.availability}</p>}
                 {item.links.length > 0 && <ul class="software-item-links" aria-label={`${item.name} links`}>{item.links.map(link => <li><a href={link.url}>{link.label}</a></li>)}</ul>}
@@ -118,6 +119,7 @@ const platforms = ['Windows', 'macOS', 'Linux', 'iOS', 'Android', 'Web', 'Librar
     .software-item { display:flex; flex-direction:column; min-width:0; padding:20px; border:1px solid var(--border); border-radius:4px; background:var(--panel); }
     .software-item h3 { font-size:1rem; font-weight:600; margin:0 0 6px; }
     .software-meta { color:var(--muted); font-size:0.6875rem; margin-bottom:12px; }
+    .software-release { color:var(--muted); font-size:0.6875rem; margin:-8px 0 12px; }
     .software-description { font-size:0.8125rem; line-height:1.6; margin-bottom:12px; }
     .software-availability { font-size:0.75rem; line-height:1.5; color:var(--muted); margin-bottom:12px; }
     .software-item-links { display:flex; flex-wrap:wrap; gap:8px 16px; list-style:none; padding:0; margin:auto 0 0; font-size:0.75rem; }

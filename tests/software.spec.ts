@@ -26,7 +26,7 @@ test('software search combines task, category and platform and can recover from 
   await expect(page.getByLabel('Find software', { exact: true })).toHaveValue('');
   await expect(visibleItems).toHaveCount(initialCount);
   await page.getByLabel('Platform', { exact: true }).selectOption('iOS');
-  await expect(visibleItems.locator('h3')).toHaveText(['Chess Tempo', 'Chessable', 'Chessvision.ai']);
+  await expect(visibleItems.locator('h3')).toHaveText(['Shredder', 'Chess Tempo', 'Chessable', 'Chessvision.ai']);
 });
 
 test('Jupiter lists current apps with real installers and keeps older links separate', async ({ page }) => {
@@ -55,8 +55,15 @@ test('Chess Coach is discoverable as a web tool for finished-game analysis', asy
   const visibleItems = page.locator('[data-software-item]:visible');
   await expect(visibleItems.locator('h3')).toHaveText(['Chess Coach']);
   await expect(visibleItems).toContainText('Free plan + optional paid plan');
-  await expect(visibleItems.getByRole('link', { name: 'Website', exact: true })).toHaveAttribute('href', 'https://thechesscoach.netlify.app/');
-  await expect(visibleItems.getByRole('link', { name: 'Knight fork game review' })).toHaveAttribute('href', 'https://thechesscoach.netlify.app/journey/week-2026-w13/');
+  await expect(visibleItems.getByRole('link', { name: 'Website', exact: true })).toHaveAttribute('href', 'https://thechesscoach.app/');
+  await expect(visibleItems.getByRole('link', { name: 'Knight fork game review' })).toHaveAttribute('href', 'https://thechesscoach.app/journey/week-2026-w13/');
+});
+
+test('current releases are shown and searchable', async ({ page }) => {
+  const chessbase = page.locator('#databases').getByRole('article').filter({ has: page.getByRole('heading', { name: 'ChessBase', exact: true }) });
+  await expect(chessbase.locator('.software-release')).toHaveText("Current release: ChessBase '27, November 2026");
+  await page.getByLabel('Find software', { exact: true }).fill("ChessBase '27");
+  await expect(page.locator('[data-software-item]:visible h3')).toHaveText(['ChessBase']);
 });
 
 test('the full software catalogue and download links work without JavaScript', async ({ browser }) => {
