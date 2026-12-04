@@ -2,7 +2,7 @@
 
 Updated 16 November 2026. The public route is `/software.html`.
 
-`src/data/software.ts` contains 44 entries in eight categories, including ten programs by Ian Rastall and 34 third-party programs, services and libraries. Descriptions, platforms and access models come from the linked project websites, official app listings and repository documentation. Third-party entries link to current download pages where available. Arena's project page responded over HTTP during the review. Chessable's homepage rejected automated requests, and its publisher's store listings and MoveTrainer documentation confirmed the listing details.
+`src/data/software.ts` contains 45 entries in eight categories, including ten programs by Ian Rastall and 35 third-party programs, services and libraries. Descriptions, platforms and access models come from the linked project websites, official app listings and repository documentation. Third-party entries link to current download pages where available. Arena's project page responded over HTTP during the review. Chessable's homepage rejected automated requests, and its publisher's store listings and MoveTrainer documentation confirmed the listing details.
 
 Jupiter descriptions were checked against the current sibling repositories' readmes. Public source and assets were checked on GitHub.
 
@@ -24,3 +24,5 @@ The older PGN Simple Edit and PgnTools URLs are preserved under a separate discl
 Each category has a tinted background and a matching left accent line, using the shared theme colors. The site navigation groups use the same treatment. In forced-colors mode the line uses the system highlight color.
 
 All entries and links render as static HTML. JavaScript adds a word-based task/name search, category/platform filters, result counts and an empty state. Category jump links clear filters before navigating so their destination stays visible. Without JavaScript, the filter form stays hidden and the full directory remains usable. The existing route/responsive tests plus `tests/software.spec.ts` cover narrow layouts, combined filters, reset/navigation, publication boundaries, preserved downloads and no-JavaScript use.
+
+PGNBase was added on 4 December 2026 from its [website](https://www.pgnbase.com/), upgrade and about pages. It is a browser workspace with a free plan and a paid Pro plan; the listing notes the account requirement and Pro-only features.

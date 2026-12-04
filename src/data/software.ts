@@ -98,6 +98,12 @@ export const softwareGroups: SoftwareGroup[] = [
       { name: 'En Croissant', platforms: ['Windows', 'macOS', 'Linux'], access: 'Free / Open source', description: 'Import games from Lichess and Chess.com, manage databases and engines, and review engine analysis reports. Browser extensions can open completed games in the desktop app.', links: [{ label: 'Website', url: 'https://encroissant.org/' }, { label: 'Downloads', url: 'https://encroissant.org/download' }] },
       { name: 'HIARCS Chess Explorer', platforms: ['Windows', 'macOS'], access: 'Commercial', description: 'Combine PGN databases, opening preparation, engine analysis and adjustable-strength computer opponents. The Pro edition also reads ChessBase databases.', links: [{ label: 'Chess Explorer', url: 'https://www.hiarcs.com/chess-explorer.html' }, { label: 'Chess Explorer Pro', url: 'https://www.hiarcs.com/chess-explorer-pro.html' }] },
       {
+        name: 'PGNBase', platforms: ['Web'], access: 'Free + paid features',
+        description: 'Search a database of over-the-board master games by player, position, opening or event, and keep your own databases of games imported from Chess.com, Lichess or PGN files. Build opening trees, review games with Stockfish in the browser and share databases.',
+        availability: 'An account is needed for your own databases. Extra search filters, full opening trees and cloud analysis require Pro.',
+        links: [{ label: 'Website', url: 'https://www.pgnbase.com/' }]
+      },
+      {
         name: 'Chess Coach', platforms: ['Web'], access: 'Free plan + optional paid plan',
         description: 'Review public, finished Chess.com and Lichess games with Stockfish in Claude or ChatGPT. Explore key positions on an interactive board, ask follow-up questions and practise mistakes from your own games.',
         availability: 'By Chals AI. Seven-day trial without a card.',

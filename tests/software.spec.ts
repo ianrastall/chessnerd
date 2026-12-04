@@ -63,7 +63,7 @@ test('the full software catalogue and download links work without JavaScript', a
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto('/software.html');
-  await expect(page.locator('[data-software-item]:visible')).toHaveCount(44);
+  await expect(page.locator('[data-software-item]:visible')).toHaveCount(45);
   await expect(page.getByRole('link', { name: 'Windows installer' })).toHaveCount(3);
   await expect(page.locator('#software-filters')).toBeHidden();
   await page.getByRole('navigation', { name: 'Software categories', exact: true }).getByRole('link', { name: 'Developer libraries & publishing' }).click();
