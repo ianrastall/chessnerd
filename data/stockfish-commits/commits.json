@@ -1,5 +1,173 @@
 [
   {
+    "hash": "feb944e2d7a5549e46a7fa741422e2729b4be706",
+    "short": "feb944e2",
+    "author": "FauziAkram <fauzi.dabat@hotmail.com>",
+    "date": "2026-12-08T20:38:26Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/feb944e2d7a5549e46a7fa741422e2729b4be706",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/feb944e2d7a5549e46a7fa741422e2729b4be706.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/feb944e2d7a5549e46a7fa741422e2729b4be706.tar.gz"
+      }
+    ],
+    "message": "Revert #7379\n\nRevert #7379  since as @AnvilFx noticed (Thanks), it can be functional in positions with mate scores. If the null search returns a mate/TB win score >= beta, the if is skipped because of !is_win, and nullValue < beta used to keep nearnull out of that case. Testcase:\nposition fen 7r/rp1bkppp/4p3/3nq3/p6P/1PP1bP2/1K2N1P1/2R5 b - - 2 25, go depth 12\nbefore: cp 2413, 9657 nodes. after: mate 6, 10310 nodes.\nIt goes both ways (sometimes shorter mates, sometimes longer), so it needs a non-reg test, which will be done as soon as this PR gets merged.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7401\n\nNo functional change\n",
+    "subject": "Revert #7379"
+  },
+  {
+    "hash": "8ba621c88507437bfea8a1c3c4fc34172687022c",
+    "short": "8ba621c8",
+    "author": "SanityEclipse000 <maksym.nikbakht@gmail.com>",
+    "date": "2026-12-08T20:37:18Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/8ba621c88507437bfea8a1c3c4fc34172687022c",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/8ba621c88507437bfea8a1c3c4fc34172687022c.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/8ba621c88507437bfea8a1c3c4fc34172687022c.tar.gz"
+      }
+    ],
+    "message": "Wait for stop or ponderhit when there are no legal moves\n\nOn a mate or stalemate position, go infinite and go ponder send bestmove right away instead of waiting for stop or ponderhit like UCI wants. 27832034 added the wait for this, d3a4587f skipped it with an early return. This adds it back. Pondering engines hit it when they're about to get mated.\n\nTested locally (Threads 1 and 4):\n- early bestmove in 600/600 searches on master, 0/600 with the patch\n- go depth / go movetime there and normal positions unchanged\n- bench matches master on 5 runs\n\nFound with the help of Claude Code, checked and measured by me.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7399\n\nNo functional change\n",
+    "subject": "Wait for stop or ponderhit when there are no legal moves"
+  },
+  {
+    "hash": "7924889cb2eacf7090a5dc12bcd64facaa1b395d",
+    "short": "7924889c",
+    "author": "Max Nikbakht <22578504+MxTriX77@users.noreply.github.com>",
+    "date": "2026-12-08T20:28:25Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/7924889cb2eacf7090a5dc12bcd64facaa1b395d",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/7924889cb2eacf7090a5dc12bcd64facaa1b395d.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/7924889cb2eacf7090a5dc12bcd64facaa1b395d.tar.gz"
+      }
+    ],
+    "message": "Fix empty PV after an immediate stop\n\nIf stop comes before the first iteration starts, info lines end with an empty pv (since 1eff8b03). This fills previousPV in the RootMove constructor too.\n\nTested locally:\n- go infinite + immediate stop, 100 times: empty pv 100/100 on master, 0/100 with the patch (MultiPV 3: 294/296 lines vs 0/300)\n- bench matches master on 5 runs, incl. depth 16 and MultiPV 3\n\nFound with the help of Claude Code, checked and measured by me.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7398\n\nNo functional change\n",
+    "subject": "Fix empty PV after an immediate stop"
+  },
+  {
+    "hash": "298f83a92d7fe8ff23f59d40e4b423039b2d7f01",
+    "short": "298f83a9",
+    "author": "Joost VandeVondele <Joost.VandeVondele@gmail.com>",
+    "date": "2026-12-08T20:26:23Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/298f83a92d7fe8ff23f59d40e4b423039b2d7f01",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/298f83a92d7fe8ff23f59d40e4b423039b2d7f01.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/298f83a92d7fe8ff23f59d40e4b423039b2d7f01.tar.gz"
+      }
+    ],
+    "message": "Remove Clang-Format workflow\n\nGitHub now blocks pull_request_target on public repositories by default, so the Clang-Format workflow fails at startup for every pull request. It is no longer useful \u2014 clang-format is applied by maintainers when merging \u2014 so remove the workflow instead of configuring a pull_request_target exception in the Actions policy.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7397\n\nNo functional change\n",
+    "subject": "Remove Clang-Format workflow"
+  },
+  {
+    "hash": "a0eb0b756ebfe98d6c1e81af3f48701c7f052851",
+    "short": "a0eb0b75",
+    "author": "xu-shawn <50402888+xu-shawn@users.noreply.github.com>",
+    "date": "2026-12-08T20:25:12Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/a0eb0b756ebfe98d6c1e81af3f48701c7f052851",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/a0eb0b756ebfe98d6c1e81af3f48701c7f052851.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/a0eb0b756ebfe98d6c1e81af3f48701c7f052851.tar.gz"
+      }
+    ],
+    "message": "Update default net to nn-6abd563d6cfa.nnue\n\nAdd a fine tuning stage with some BT6 datasets at the scale before #7375\n\nPassed STC:\nLLR: 2.94 (-2.94,2.94) <0.00,2.00>\nTotal: 178688 W: 44976 L: 44474 D: 89238\nPtnml(0-2): 175, 20463, 47558, 20981, 167\nhttps://tests.stockfishchess.org/tests/view/6b0e039c9f65cf9079e27d18\n\nPassed LTC:\nLLR: 2.94 (-2.94,2.94) <0.50,2.50>\nTotal: 199416 W: 50010 L: 49380 D: 100026\nPtnml(0-2): 24, 20635, 57764, 21257, 28\nhttps://tests.stockfishchess.org/tests/view/6b0de1709f65cf9079e27ce4\n\nnettest: https://github.com/vondele/nettest/pull/654\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7396\n\nBench: 2429098\n",
+    "subject": "Update default net to nn-6abd563d6cfa.nnue"
+  },
+  {
+    "hash": "a37ad9c85ef76c7b16eaec769e9f335cf3f033b3",
+    "short": "a37ad9c8",
+    "author": "cDurham <47431093+cDurham@users.noreply.github.com>",
+    "date": "2026-12-08T20:24:22Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/a37ad9c85ef76c7b16eaec769e9f335cf3f033b3",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/a37ad9c85ef76c7b16eaec769e9f335cf3f033b3.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/a37ad9c85ef76c7b16eaec769e9f335cf3f033b3.tar.gz"
+      }
+    ],
+    "message": "Unify the capture history key\n\nThe capture history key was computed in six places, two of them on the position after the move. There, an en passant capture is filed under a captured pawn while move ordering looks it up under an empty square, and a capture-promotion's bonus is filed under the promoted piece instead of the pawn. Those updates went to entries move ordering never reads.\n\nThe key is now computed once, before the move, and do_move() keeps the entry on the stack for the later updates.\n\nPassed non-regression STC:\nLLR: 2.95 (-2.94,2.94) <-1.75,0.25>\nTotal: 84192 W: 20998 L: 20837 D: 42357\nPtnml(0-2): 76, 9627, 22540, 9766, 87\nhttps://tests.stockfishchess.org/tests/view/6b0e54fe9f65cf9079e27da5\n\npassed LTC non-regression:\n LLR: 2.96 (-2.94,2.94) <-1.75,0.25>\nTotal: 37230 W: 9358 L: 9160 D: 18712\nPtnml(0-2): 1, 3767, 10886, 3955, 6\nhttps://tests.stockfishchess.org/tests/view/6b13645f9f65cf9079e284d5\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7393\n\nBench: 3231254\n",
+    "subject": "Unify the capture history key"
+  },
+  {
+    "hash": "4c3a14e8d41b68ce87574e41ffa20b27b38e3256",
+    "short": "4c3a14e8",
+    "author": "Robert Nurnberg @ elitebook <28635489+robertnurnberg@users.noreply.github.com>",
+    "date": "2026-12-08T20:23:49Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/4c3a14e8d41b68ce87574e41ffa20b27b38e3256",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/4c3a14e8d41b68ce87574e41ffa20b27b38e3256.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/4c3a14e8d41b68ce87574e41ffa20b27b38e3256.tar.gz"
+      }
+    ],
+    "message": "Correctly sort decisive PV lines in MultiPV analysis with TBs\n\nWhen a repetition occurred earlier in the game, but after the last zeroing move, Stockfish may rank the winning\nmoves by pure DTZ. This is to avoid throwing away a certain win in game play. Similarly, when the hmc is high and Stockfish is losing, it may rank the losing moves by pure DTZ. When MultiPV > 1 both cases may result in root moves being sorted incorrectly, see #7388.\n\nThis PR fixes this by adjusting the `tbRank` of winning root moves with a mate score, and similarly for all preceding root moves of a losing move with a mate score.\n\nThis patches deals with the two examples from issue #7388 correctly:\n```\nsetoption name SyzygyPath value /disk1/syzygy/3-4-5-6/WDL:/disk2/syzygy/3-4-5-6/DTZ\nsetoption name MultiPV value 4\nposition startpos moves d2d4 d7d5 c2c4 c7c6 b1c3 e7e6 g1f3 g8f6 c1g5 b8d7 e2e4 d5e4 c3e4 h7h6 e4f6 d7f6 g5e3 d8a5 e3d2 f8b4 f1d3 c6c5 d4c5 e8g8 e1g1 b4d2 f3d2 a5c5 d1e2 f8d8 d2e4 f6e4 d3e4 a8b8 f1d1 c8d7 b2b3 b7b5 a1c1 b5c4 c1c4 d7b5 c4c5 b5e2 d1d8 b8d8 f2f4 f7f5 e4b7 g8f7 g1f2 d8d2 c5a5 g7g5 f2e3 d2b2 g2g3 a7a6 h2h3 e2f1 b7a6 f1h3 a6e2 g5f4 g3f4 h3g4 e2c4 h6h5 a5a7 f7g6 a7a6 h5h4 a6e6 g6g7 e6e7 g7g6 e7a7 h4h3 c4f7 g6h6 f7d5 b2e2 e3d3 e2e1 d3c4 e1e4 d5e4 f5e4 a7a8 h6g7 a8a7 g7g6 f4f5 g4f5 a7a8 e4e3 a8g8 g6f7 g8g1 h3h2 g1h1 e3e2 c4d4 f5h3 d4d3 h3g2 h1h2 e2e1q h2g2 e1f1 g2e2 f7f6 d3d2 f6f5 a2a4 f1a1 e2e3 a1b2 d2d1 b2b1 d1d2 b1b2 d2d1 b2d4 d1e2 f5f4 e3f3 f4e4 f3h3 d4b2 e2f1 b2d2 h3h7 d2d1 f1f2\ngo depth 52\n<snip>\ninfo depth 52 seldepth 71 multipv 1 score mate 28 nodes 132164597 nps 1445195 hashfull 1000 tbhits 26 time 91451 pv d1d2 f2f1 d2d1 f1f2 d1f3 f2e1 f3f5 h7h2 f5g4 e1f2 g4f3 f2g1 f3d1 g1f2 d1d2 f2g1 d2e1 g1g2 e4f4 h2h3 f4g4 h3h8 e1g3 g2f1 g3f3 f1e1 f3c3 e1e2 c3h8 e2d3 h8e5 d3c4 g4f3 a4a5 e5a5 b3b4 a5b6 c4d5 b6b4 d5e5 b4c5 e5e6 f3e4 e6f7 c5e5 f7g8 e4d5 g8f7 e5g5 f7e8 g5g7 e8d8 d5d6 d8c8 g7c7\ninfo depth 52 seldepth 60 multipv 2 score cp 20000 nodes 132164597 nps 1444295 hashfull 1000 tbhits 26 time 91508 pv d1b3 h7h4 e4f5 a4a5 b3f7 f2g3 f7g7 g3f3 g7b7 f3f2 b7e7 h4c4 e7f7 c4c2 f5e4 f2g1 f7a7 g1h1 a7a6 c2g2 a6f1 h1h2 f1f4 h2g1 f4e3 g1h2 e3h6 h2g1 h6c1 g1h2 c1c7 g2g3 e4f4 g3g2 f4f3 h2g1 c7c6 a5a6 c6c1 g1h2 c1f4 h2g1 f4d4 g1h2 d4h4 h2g1 h4e1 g1h2 e1e5 h2h1 e5e4 h1g1 e4e3 g1h1 e3h6 h1g1 h6a6 g2f2 f3e3 f2g2 a6a1 g1h2 a1e5 h2g1 e3f3 g1h1 e5a1 h1h2 a1e1 g2a2 e1h4 h2g1 h4d4 g1h2 d4h8 h2g1 h8g8 a2g2 g8g2\ninfo depth 52 seldepth 59 multipv 3 score cp 20000 nodes 132164597 nps 1444043 hashfull 1000 tbhits 26 time 91524 pv d1f3 f2e1 f3b3 h7h4 e4e5 e1d2 b3f3 h4b4 e5d5 d2c2 d5c5 b4b5 c5c4 c2b2 f3d1 b5f5 d1d2 b2a3 d2b4 a3a2 b4a4 a2b2 a4b3 b2a1 b3a3 a1b1 a3d3 b1b2 d3f5 b2a2 f5b5 a2a1 c4b3 a1b1 b5f1\ninfo depth 52 seldepth 65 multipv 4 score cp 20000 nodes 132164597 nps 1443790 hashfull 1000 tbhits 26 time 91540 pv d1c2 f2e1 c2b3 h7h4 e4e5 e1d2 b3f3 h4b4 e5d5 d2c2 d5c5 b4b5 c5c4 c2b2 f3d1 b5f5 d1d2 b2a3 d2b4 a3a2 b4a4 a2b2 a4b3 b2a1 b3a3 a1b1 a3d3 b1b2 d3f5 b2a2 f5b5 a2a1 c4b3 a1b1 b5f1\nbestmove d1d2 ponder f2f1\n```\n```\nsetoption name SyzygyPath value /disk1/syzygy/3-4-5-6/WDL:/disk2/syzygy/3-4-5-6/DTZ\nsetoption name MultiPV value 4\nposition fen 6k1/8/5r2/6K1/8/8/8/Q7 w - - 80 70 moves a1a8\ngo depth 30\n<snip>\ninfo depth 30 seldepth 23 multipv 1 score mate -11 nodes 675926 nps 2245601 hashfull 66 tbhits 4 time 301 pv g8f7 a8b7 f7e6 b7c6 e6e5 c6f6 e5d5 f6c3 d5e4 g5g4 e4d5 g4f5 d5d6 c3c4 d6d7 f5e5 d7e7 c4c7 e7f8 e5f6 f8e8 c7c8\ninfo depth 30 seldepth 15 multipv 2 score mate -7 nodes 675926 nps 2245601 hashfull 66 tbhits 4 time 301 pv f6f8 a8d5 g8g7 d5d4 g7h7 d4a7 f8f7 a7f7 h7h8 f7b7 h8g8 g5g6 g8f8 b7f7\ninfo depth 30 seldepth 13 multipv 3 score mate -6 nodes 675926 nps 2245601 hashfull 66 tbhits 4 time 301 pv g8g7 a8a1 g7f7 a1f6 f7e8 f6d6 e8f7 d6d7 f7g8 g5g6 g8f8 d7d8\ninfo depth 30 seldepth 5 multipv 4 score mate -2 nodes 675926 nps 2245601 hashfull 66 tbhits 4 time 301 pv g8h7 g5f6 h7h6 a8h1\nbestmove g8f7 ponder a8b7\n```\n\nFixes #7388.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7389\n\nNo functional change\n",
+    "subject": "Correctly sort decisive PV lines in MultiPV analysis with TBs"
+  },
+  {
+    "hash": "d1579d706b23b769a4de0f345d93eb1388c5462d",
+    "short": "d1579d70",
+    "author": "cDurham <47431093+cDurham@users.noreply.github.com>",
+    "date": "2026-12-08T20:21:02Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/d1579d706b23b769a4de0f345d93eb1388c5462d",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/d1579d706b23b769a4de0f345d93eb1388c5462d.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/d1579d706b23b769a4de0f345d93eb1388c5462d.tar.gz"
+      }
+    ],
+    "message": "Avoid recomputing threat/pp accumulation for block changes and more king moves\n\n#6990 avoids re-adding all threat/pp features after a king move, but only when that move is the latest one and the previous accumulator is computed. This patch applies the same update,\n```\n<new acc> = <previous acc> - <previous psq acc> + <new psq acc> + <threat/pp changes>\n```\nwherever the king stays on its half of the board:\n- piece-square block changes, e.g. a queen capture, which so far always caused a full refresh;\n- refresh points that are not the latest move: the later moves are taken back on a copy of the board and the remaining accumulators are updated forward;\n- previous accumulators that are not computed, typically because the eval came from the TT: they are updated incrementally first, when possible;\n- castling, except a Chess960 castling that leaves the king in place.\n\nCovers the cases of #7262, and also handles previous accumulators that are not computed and keeps the old cache entry up to date. The same-half test uses the `FILE_E` form requested there.\n\nThe cache entry for the old king square and block is now brought up to date and stored, so sibling moves and moves back find it ready.\n\nOn bench, full refreshes with at least 15 pieces drop from 55210 to 8919 and hybrid updates rise from 19661 to 65952. `MIN_PC_COUNT_HYBRID` is unchanged. Every evaluated accumulator was checked against a from-scratch refresh over 47M nodes of bench, plus Chess960, promotion and queen-trade positions.\n\nPassed STC:\nhttps://tests.stockfishchess.org/tests/view/6b0c93849f65cf9079e27868\nLLR: 2.93 (-2.94,2.94) <0.00,2.00>\nTotal: 72672 W: 18205 L: 17873 D: 36594\nPtnml(0-2): 63, 7352, 21168, 7696, 57\n\nThe test ran on d7208b7, before the rebase; master only got a new net and unrelated search changes in between. 0caec6e and 246a93a are review changes with the bench unchanged.\n\nLocal speedup, profile-build, bench, 30 interleaved runs, i9-12900K, gcc 16.2:\nx86-64-avxvnni, P-core: +1.0% +/- 0.3\nx86-64-avxvnni, E-core: +1.3% +/- 0.5\nx86-64-avx2, P-core: +0.5% +/- 0.2\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7378\n\nNo functional change\n\nCo-authored-by: cDurham <47431093+cdurham@users.noreply.github.com>\n",
+    "subject": "Avoid recomputing threat/pp accumulation for block changes and more king moves"
+  },
+  {
     "hash": "4b89b17c5e566a946af4cb00b3ab149313214cc8",
     "short": "4b89b17c",
     "author": "Robert Nurnberg @ elitebook <28635489+robertnurnberg@users.noreply.github.com>",
