@@ -2,6 +2,216 @@
   "month": "2026-12",
   "commits": [
     {
+      "hash": "84eda064146c63fa3b75464ad423d6bffce4d659",
+      "short": "84eda064",
+      "author": "FauziAkram <fauzi.dabat@hotmail.com>",
+      "date": "2026-12-13T19:19:45Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/84eda064146c63fa3b75464ad423d6bffce4d659",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/84eda064146c63fa3b75464ad423d6bffce4d659.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/84eda064146c63fa3b75464ad423d6bffce4d659.tar.gz"
+        }
+      ],
+      "message": "Remove dead function PP_3Wide::make_index\n\nPP_3Wide computes all feature indices in bulk inside append_indices_impl using make_pawn_id and pp_idx. make_index is never called anywhere. Furthermore, because it is marked sf_always_inline inside pp_3wide.cpp, any attempt to call it from another translation unit would fail to link.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7431\n\nNo functional change\n",
+      "subject": "Remove dead function PP_3Wide::make_index"
+    },
+    {
+      "hash": "c256bd0873f1ab708fc8b88eea32d3818c431ff4",
+      "short": "c256bd08",
+      "author": "Joost VandeVondele <Joost.VandeVondele@gmail.com>",
+      "date": "2026-12-13T17:43:09Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/c256bd0873f1ab708fc8b88eea32d3818c431ff4",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/c256bd0873f1ab708fc8b88eea32d3818c431ff4.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/c256bd0873f1ab708fc8b88eea32d3818c431ff4.tar.gz"
+        }
+      ],
+      "message": "Share one Homebrew cache between the jobs of the same architecture\n\nThe jobs of the same architecture install mostly the same packages, so that the cached trees are nearly identical, and caching them separately wastes the storage. Install the union of the packages in every job of the architecture, so that whichever job saves first saves the complete set, and share one cache between them.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7432\n\nNo functional change\n",
+      "subject": "Share one Homebrew cache between the jobs of the same architecture"
+    },
+    {
+      "hash": "1fc0bfe23df30090fbd45b21d2aa0970cabafae3",
+      "short": "1fc0bfe2",
+      "author": "FauziAkram <fauzi.dabat@hotmail.com>",
+      "date": "2026-12-13T15:03:15Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/1fc0bfe23df30090fbd45b21d2aa0970cabafae3",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/1fc0bfe23df30090fbd45b21d2aa0970cabafae3.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/1fc0bfe23df30090fbd45b21d2aa0970cabafae3.tar.gz"
+        }
+      ],
+      "message": " Simplify is_pv condition checks after TT probe\n\nCurrently, in both search() and qsearch(), the code checks ttHit && ttData.is_pv. However, the ttHit condition is redundant. When tt.probe() registers a miss (ttHit is false), it returns a newly initialized TTData struct where is_pv is already natively set to false. Therefore, evaluating ttData.is_pv alone is completely safe and functionally identical.\nAdditionally, this change allows us to eliminate the local pvHit variable entirely in qsearch(), passing ttData.is_pv directly to ttWriter.write().\n\nPassed multi-thread STC non-reg:\nLLR: 2.93 (-2.94,2.94) <-1.75,0.25>\nTotal: 543264 W: 138430 L: 138744 D: 266090\nPtnml(0-2): 419, 59455, 152175, 59187, 396\nhttps://tests.stockfishchess.org/tests/view/6b00ea0cb9d0e035d605f77e\n\ncloses https://github.com/official-stockfish/Stockfish/pull/6720\n\nNo functional change\n",
+      "subject": "Simplify is_pv condition checks after TT probe"
+    },
+    {
+      "hash": "4c7d9f26c752cd6b5e3b675328c4f63cb2d734be",
+      "short": "4c7d9f26",
+      "author": "FauziAkram <fauzi.dabat@hotmail.com>",
+      "date": "2026-12-13T13:47:04Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/4c7d9f26c752cd6b5e3b675328c4f63cb2d734be",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/4c7d9f26c752cd6b5e3b675328c4f63cb2d734be.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/4c7d9f26c752cd6b5e3b675328c4f63cb2d734be.tar.gz"
+        }
+      ],
+      "message": "Remove redundant parentheses and braces\n\nRemove redundant parentheses and braces.\nRemoved the tbprobe ones, and the aggressive ones mentioned by anametode\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7429\n\nNo functional change\n",
+      "subject": "Remove redundant parentheses and braces"
+    },
+    {
+      "hash": "ccb6fc895c99cdf54f6e9844b29cb56ba5105409",
+      "short": "ccb6fc89",
+      "author": "Joost VandeVondele <Joost.VandeVondele@gmail.com>",
+      "date": "2026-12-13T13:45:23Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/ccb6fc895c99cdf54f6e9844b29cb56ba5105409",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/ccb6fc895c99cdf54f6e9844b29cb56ba5105409.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/ccb6fc895c99cdf54f6e9844b29cb56ba5105409.tar.gz"
+        }
+      ],
+      "message": "Fix the zizmor findings for the CI jobs\n\nThe jobs of the main workflow and the official release workflow use the default permissions, which are broader than needed, and several run blocks expand template expressions, which an attacker could influence. Scope the permissions to reading the repository contents, and pass the expanded values through the environment instead, so that they are properly quoted. Also disable persisting the credentials after the checkout of the compiler check.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7430\n\nNo functional change\n\nCo-authored-by: Joost VandeVondele <joost.vandevondele@gmail.com>\n",
+      "subject": "Fix the zizmor findings for the CI jobs"
+    },
+    {
+      "hash": "24e2040f69825e6bdd28a8ee9c3b54193996ed3d",
+      "short": "24e2040f",
+      "author": "Joost VandeVondele <Joost.VandeVondele@gmail.com>",
+      "date": "2026-12-13T10:33:12Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/24e2040f69825e6bdd28a8ee9c3b54193996ed3d",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/24e2040f69825e6bdd28a8ee9c3b54193996ed3d.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/24e2040f69825e6bdd28a8ee9c3b54193996ed3d.tar.gz"
+        }
+      ],
+      "message": "Save the CI caches only on the master branch\n\nThe cache jobs save their caches on every pull request run, filling the cache storage with one identical copy per pull request branch. Restore the caches everywhere, but save them only on the master branch, so the pull requests reuse the copy the master branch saved.\n\nThe macOS jobs also fail to query the core count with nproc, since Homebrew installs the GNU coreutils under a gnubin directory that is not on the PATH, and Homebrew no longer provides bottles for Intel macOS, so the packages are compiled from source on every run. Put the gnubin directory on the PATH, and cache the installed packages the same way.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7427\n\nNo functional change\n",
+      "subject": "Save the CI caches only on the master branch"
+    },
+    {
+      "hash": "db13f963102a736db473ce7c5518a6a1c853e4c9",
+      "short": "db13f963",
+      "author": "mike-vel <mikevelasquez1974@gmail.com>",
+      "date": "2026-12-13T10:32:38Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/db13f963102a736db473ce7c5518a6a1c853e4c9",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/db13f963102a736db473ce7c5518a6a1c853e4c9.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/db13f963102a736db473ce7c5518a6a1c853e4c9.tar.gz"
+        }
+      ],
+      "message": "Fix staticEval difference in check positions\n\nThis commit aims to fix this problem that happens in check positions at or near the root where ss->staticEval + (ss - 1)->staticEval can have very high values because the initial value of staticEval is VALUE_NONE (32002).\n\nPassed non-regression STC:\nhttps://tests.stockfishchess.org/tests/view/6b0b67879f65cf9079e27469\nLLR: 2.97 (-2.94,2.94) <-1.75,0.25>\nTotal: 167360 W: 41730 L: 41657 D: 83973\nPtnml(0-2): 157, 18096, 47120, 18131, 176\n\nPassed non-regression LTC:\nhttps://tests.stockfishchess.org/tests/view/6b0d25ce9f65cf9079e2794b\nLLR: 2.94 (-2.94,2.94) <-1.75,0.25>\nTotal: 279624 W: 70044 L: 70085 D: 139495\nPtnml(0-2): 35, 27260, 85259, 27227, 31\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7428\n\nBench: 2447458\n",
+      "subject": "Fix staticEval difference in check positions"
+    },
+    {
+      "hash": "dfdff79ee12e537ca9d1cf3f15ed1c1dfbda4346",
+      "short": "dfdff79e",
+      "author": "xu-shawn <50402888+xu-shawn@users.noreply.github.com>",
+      "date": "2026-12-13T07:55:16Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/dfdff79ee12e537ca9d1cf3f15ed1c1dfbda4346",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/dfdff79ee12e537ca9d1cf3f15ed1c1dfbda4346.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/dfdff79ee12e537ca9d1cf3f15ed1c1dfbda4346.tar.gz"
+        }
+      ],
+      "message": "Update default net to nn-f12a5c2e781c.nnue\n\nSwitch to a Warmup-Stable-Decay (WSD) LR schedule, weight decay on layerstacks, and factorize K32H3, Threats, and Pawn Pair inputs. WSD + weight decay passed independently on nettest but might be a pure sparsity gain. Factorizers were tested on top of it and further improved eval quality.\n\nPassed STC:\nLLR: 2.94 (-2.94,2.94) <0.00,2.00>\nTotal: 26912 W: 6883 L: 6591 D: 13438\nPtnml(0-2): 26, 3047, 7043, 3289, 51\nhttps://tests.stockfishchess.org/tests/view/6b1c9beb9d928429d7ec56ba\n\nPassed LTC:\nLLR: 2.95 (-2.94,2.94) <0.50,2.50>\nTotal: 45072 W: 11534 L: 11211 D: 22327\nPtnml(0-2): 1, 4543, 13131, 4854, 7\nhttps://tests.stockfishchess.org/tests/view/6b1cf7809d928429d7ec571a\n\nnnue-pytorch pending\nnettest: https://github.com/vondele/nettest/pull/680\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7426\n\nBench: 2372188\n",
+      "subject": "Update default net to nn-f12a5c2e781c.nnue"
+    },
+    {
+      "hash": "71f1a50c64b8e14a5248019a47ec8b861dd798db",
+      "short": "71f1a50c",
+      "author": "anematode <timothy.herchen@gmail.com>",
+      "date": "2026-12-13T07:54:34Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/71f1a50c64b8e14a5248019a47ec8b861dd798db",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/71f1a50c64b8e14a5248019a47ec8b861dd798db.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/71f1a50c64b8e14a5248019a47ec8b861dd798db.tar.gz"
+        }
+      ],
+      "message": "Simplify network permutations\n\nBefore (`./stockfish compiler`):\n1,089,918,173      instructions\n\nAfter:\n995,533,984      instructions\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7425\n\nNo functional change\n",
+      "subject": "Simplify network permutations"
+    },
+    {
+      "hash": "80c02495b60587e19f1b69b712cf619596863912",
+      "short": "80c02495",
+      "author": "Joost VandeVondele <Joost.VandeVondele@gmail.com>",
+      "date": "2026-12-13T07:54:05Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/80c02495b60587e19f1b69b712cf619596863912",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/80c02495b60587e19f1b69b712cf619596863912.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/80c02495b60587e19f1b69b712cf619596863912.tar.gz"
+        }
+      ],
+      "message": "Use all available cores for parallel builds\n\nThe test and build jobs hardcode -j4, matching the four cores of the standard GitHub-hosted runners, but oversubscribing the three cores of the arm64 macOS runners. Derive the parallelism from the number of available cores instead, so the builds adapt to the runner. In the emulated docker containers the core count is passed through from the host, so the parallelism is unchanged there.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7424\n\nNo functional change\n",
+      "subject": "Use all available cores for parallel builds"
+    },
+    {
       "hash": "702af649a8b631d5d8d9c7aca7331ea0c73d4118",
       "short": "702af649",
       "author": "Disservin <disservin.social@gmail.com>",
