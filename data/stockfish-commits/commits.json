@@ -1,5 +1,299 @@
 [
   {
+    "hash": "702af649a8b631d5d8d9c7aca7331ea0c73d4118",
+    "short": "702af649",
+    "author": "Disservin <disservin.social@gmail.com>",
+    "date": "2026-12-12T20:19:36Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/702af649a8b631d5d8d9c7aca7331ea0c73d4118",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/702af649a8b631d5d8d9c7aca7331ea0c73d4118.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/702af649a8b631d5d8d9c7aca7331ea0c73d4118.tar.gz"
+      }
+    ],
+    "message": "Fix Syzygy hash bucket selection\n\nCommit 20584a026 reserved the low bit of Zobrist keys for side to move. Syzygy still used that bit to select a bucket, which halved the available starting buckets and could make Stockfish exit while loading tablebases.\n\nSkip the reserved bit and check at compile time that all supported material keys fit without overrunning the table. Alternatively some of the loops could have been rewritten but I decided to add a compile time check for this behavior instead..\n\nfixes https://github.com/official-stockfish/Stockfish/issues/7408\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7422\n\nNo functional change\n",
+    "subject": "Fix Syzygy hash bucket selection"
+  },
+  {
+    "hash": "a8d7774c9f1ae36d18788587c5d1d7fe37e774b1",
+    "short": "a8d7774c",
+    "author": "Joost VandeVondele <Joost.VandeVondele@gmail.com>",
+    "date": "2026-12-12T20:19:15Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/a8d7774c9f1ae36d18788587c5d1d7fe37e774b1",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/a8d7774c9f1ae36d18788587c5d1d7fe37e774b1.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/a8d7774c9f1ae36d18788587c5d1d7fe37e774b1.tar.gz"
+      }
+    ],
+    "message": "Remove the debug x86-32 build from the test matrix\n\nThe debug 32 bit build, compiled with -D_GLIBCXX_DEBUG and without optimizations, is excessively slow to build and run, and dominates the wall clock of the 32 bit test configurations. The non-debug 32 bit builds and their bench signature checks remain.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7421\n\nNo functional change\n",
+    "subject": "Remove the debug x86-32 build from the test matrix"
+  },
+  {
+    "hash": "e48c7040755b046988a2c7203cf2ff2b8f4138e0",
+    "short": "e48c7040",
+    "author": "Joost VandeVondele <Joost.VandeVondele@gmail.com>",
+    "date": "2026-12-12T20:18:55Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/e48c7040755b046988a2c7203cf2ff2b8f4138e0",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/e48c7040755b046988a2c7203cf2ff2b8f4138e0.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/e48c7040755b046988a2c7203cf2ff2b8f4138e0.tar.gz"
+      }
+    ],
+    "message": "Shard the valgrind sanitizer jobs\n\nRun the two valgrind sanitizer jobs as four parallel shards each, sharing one suite split between both valgrind tools, to reduce the wall clock of the emulation based checks. The shards are expressed with a YAML anchor to avoid duplication. A new --suites option of instrumented.py selects the suites to run, defaulting to all, so local runs are unchanged.\n\nSplit TestCLI into TestCLI and TestGo, the latter covering all go commands, so the two halves can be balanced over separate shards.\n\nBuild the sanitizer binaries with -O2 and for x86-64-avx2 instead of -O1 and x86-64-sse41-popcnt, so the fewer, wider instructions of the optimized binary reduce the emulation overhead further.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7420\n\nNo functional change\n",
+    "subject": "Shard the valgrind sanitizer jobs"
+  },
+  {
+    "hash": "99b07a08387c7ff81e8334c8d68a68b66e59278c",
+    "short": "99b07a08",
+    "author": "Robert Nurnberg @ elitebook <28635489+robertnurnberg@users.noreply.github.com>",
+    "date": "2026-12-12T20:18:30Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/99b07a08387c7ff81e8334c8d68a68b66e59278c",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/99b07a08387c7ff81e8334c8d68a68b66e59278c.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/99b07a08387c7ff81e8334c8d68a68b66e59278c.tar.gz"
+      }
+    ],
+    "message": "Clean up seekMate in TB treatment\n\nSmall refactoring that is slightly clearer.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7419\n\nNo functional change\n",
+    "subject": "Clean up seekMate in TB treatment"
+  },
+  {
+    "hash": "a44bf26870180973c8353a53a81a4665ac23c457",
+    "short": "a44bf268",
+    "author": "Joost VandeVondele <Joost.VandeVondele@gmail.com>",
+    "date": "2026-12-12T20:18:07Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/a44bf26870180973c8353a53a81a4665ac23c457",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/a44bf26870180973c8353a53a81a4665ac23c457.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/a44bf26870180973c8353a53a81a4665ac23c457.tar.gz"
+      }
+    ],
+    "message": "Check includes with the prebuilt iwyu container image\n\nRun the include check in the include-what-you-use container image published by the compiler-images repository, instead of installing the LLVM packages and building the tooling from source on every run. The toolchain is now rebuilt only when the image pin is updated.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7418\n\nNo functional change\n",
+    "subject": "Check includes with the prebuilt iwyu container image"
+  },
+  {
+    "hash": "08e3ce59c065bebf86c542990c089988a07f560a",
+    "short": "08e3ce59",
+    "author": "Joost VandeVondele <Joost.VandeVondele@gmail.com>",
+    "date": "2026-12-12T20:17:41Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/08e3ce59c065bebf86c542990c089988a07f560a",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/08e3ce59c065bebf86c542990c089988a07f560a.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/08e3ce59c065bebf86c542990c089988a07f560a.tar.gz"
+      }
+    ],
+    "message": "speedup CI\n\nVerify the bench signature in the compiler check jobs, gate the test and build jobs on the compiler check and the include check, and start the universal and Android builds right after these fast checks instead of after all tests. Publish dev binaries only when every test workflow is green.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7417\n\nNo functional change\n",
+    "subject": "speedup CI"
+  },
+  {
+    "hash": "5266764b104b532a17f1d6b0e0aa21f37ac21f5f",
+    "short": "5266764b",
+    "author": "Syine Mineta <skdty87@gmail.com>",
+    "date": "2026-12-12T11:11:57Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/5266764b104b532a17f1d6b0e0aa21f37ac21f5f",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/5266764b104b532a17f1d6b0e0aa21f37ac21f5f.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/5266764b104b532a17f1d6b0e0aa21f37ac21f5f.tar.gz"
+      }
+    ],
+    "message": "Let export_net command dump the embedded file\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7412\n\nNo functional change\n",
+    "subject": "Let export_net command dump the embedded file"
+  },
+  {
+    "hash": "bd7666cf432d99bc59a2fe1c7c39c4180d474179",
+    "short": "bd7666cf",
+    "author": "Robert Nurnberg @ elitebook <28635489+robertnurnberg@users.noreply.github.com>",
+    "date": "2026-12-12T11:11:17Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/bd7666cf432d99bc59a2fe1c7c39c4180d474179",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/bd7666cf432d99bc59a2fe1c7c39c4180d474179.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/bd7666cf432d99bc59a2fe1c7c39c4180d474179.tar.gz"
+      }
+    ],
+    "message": "Enable seekMate when root is in TB\n\nIn master, `seekMate` can remain `false` for TB wins and losses when `rootInTB`.\n\nThis patch enables `seekMate` whenever root is in TB and either a win or a loss, aligning the DTZ (and losing WDL-only) case with the winning WDL-only case, where search still probes TB and so will return a TB win score and thus trigger `seekMate` nearly instantly.\n\nThis may help mate finding at e.g. TCEC, once the game reached a 7men position.\n\nWhile at it, align the VALUE constant usage in `tbprobe.cpp` with `types.h`.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7414\n\nNo functional change\n",
+    "subject": "Enable seekMate when root is in TB"
+  },
+  {
+    "hash": "69777bf7242300f330c84779ee845e5762a3bfd5",
+    "short": "69777bf7",
+    "author": "Syine Mineta <skdty87@gmail.com>",
+    "date": "2026-12-12T11:10:43Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/69777bf7242300f330c84779ee845e5762a3bfd5",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/69777bf7242300f330c84779ee845e5762a3bfd5.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/69777bf7242300f330c84779ee845e5762a3bfd5.tar.gz"
+      }
+    ],
+    "message": "Cancel superseded running workflows\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7413\n\nNo functional change\n",
+    "subject": "Cancel superseded running workflows"
+  },
+  {
+    "hash": "22586d22a9ed4ea2963346e06f902c37efd7ce13",
+    "short": "22586d22",
+    "author": "aciokie <aciokie@users.noreply.github.com>",
+    "date": "2026-12-12T11:10:22Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/22586d22a9ed4ea2963346e06f902c37efd7ce13",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/22586d22a9ed4ea2963346e06f902c37efd7ce13.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/22586d22a9ed4ea2963346e06f902c37efd7ce13.tar.gz"
+      }
+    ],
+    "message": "Add UCI regression tests for recent stop-handling fixes\n\n## Add UCI regression tests for recent stop-handling fixes\n\nAdds three regression tests to the interactive test suite (`tests/instrumented.py`) for\nUCI-behavior bugs recently fixed in Stockfish master, so they do not regress silently\nagain.\n\n### Problem\n\nTwo subtle UCI-protocol regressions shipped without test coverage:\n\n1. **Empty `pv` on info lines after an immediate stop** (#7398, `7924889c`). If `stop`\n   arrives before the first iteration starts, info lines ended with an empty `pv`:\n   `info depth 1 seldepth 0 multipv 1 score cp 0 nodes 0 ... time 1 pv`\n\n2. **`go infinite` / `go ponder` sending `bestmove (none)` immediately on positions with\n   no legal moves** (#7399, `8ba621c8`). On mate/stalemate positions the engine returned\n   `bestmove` right away instead of waiting for `stop`/`ponderhit` as UCI requires.\n\nNeither scenario was covered by the existing suite (no test used `go infinite`), and the\nempty-`pv` reproduction is inherently a timing race that can pass vacuously on fast or\nbusy runners unless the first iteration is made long enough.\n\n### Solution\n\n- `test_nonempty_pv_after_immediate_stop`: raises `MultiPV` to 218 so iteration 1\n  searches every legal root move (~385 ms for the chosen Kiwipete position), making\n  `stop` land deterministically mid-iteration regardless of machine speed; asserts every\n  info line that carries a `pv` token ends with at least one move; restores `MultiPV` to\n  1 afterward.\n- `test_go_infinite_waits_for_stop_when_no_legal_moves`: on a stalemate position sends\n  `go infinite`, asserts no premature `bestmove` before `stop`, then verifies `bestmove`\n  arrives after `stop`.\n- `test_go_ponder_waits_for_ponderhit_when_no_legal_moves`: same guarantee for\n  `go ponder`/`ponderhit`.\n\nAll three use the existing `TestInteractive` harness (`python3 tests/instrumented.py\n--none ./stockfish` in CI's matetrack workflow), run on every PR, with no new\ndependencies and no engine source changes.\n\n### Verification\n\n- Fresh-process, CI-equivalent runs against each relevant revision:\n\n| Revision | Fixes present | empty-pv | nomoves `go infinite` | nomoves `go ponder` |\n|---|---|---|---|---|\n| `298f83a9` (parent of both) | none | fails 100/100 | premature 49/50 | premature 50/50 |\n| `7924889c` | empty-pv only | passes 100/100 | premature 30/30 | premature 30/30 |\n| `8ba621c8` | both | passes 60/60 | waits 50/50 | waits 50/50 |\n| `master` + these tests | both | full suite 27/27 | \u2014 | \u2014 |\n\nAll bug reproductions match the exact lines reported in the fixing PRs (empty `pv ` line;\npremature `bestmove (none)`), never fabricated results.\n\n- Current master (MSVC x86-64-avx2, official CI command with `-W3 -WX`): full `TestInteractive`\n  suite **27/27** passes; `bench` signature `Nodes searched : 2429098`, matching the most\n  recent bench-annotated commit `a0eb0b75` (\"Update default net...\").\n- `python3 -m py_compile tests/instrumented.py tests/testing.py` passes.\n- `git diff --check` clean.\n- No functional change: engine source untouched.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7411\n\nNo functional change\n",
+    "subject": "Add UCI regression tests for recent stop-handling fixes"
+  },
+  {
+    "hash": "288f52c789dae55a9bf1df20afdef9b8a6376194",
+    "short": "288f52c7",
+    "author": "mstembera <5421953+mstembera@users.noreply.github.com>",
+    "date": "2026-12-12T11:09:55Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/288f52c789dae55a9bf1df20afdef9b8a6376194",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/288f52c789dae55a9bf1df20afdef9b8a6376194.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/288f52c789dae55a9bf1df20afdef9b8a6376194.tar.gz"
+      }
+    ],
+    "message": "Fix history prefetches\n\nBroken in https://github.com/official-stockfish/Stockfish/pull/7312\nThe prefetch incorrectly targeted the adjacent correction-history bucket, which usually shares a cache line with the field search actually reads. That likely masked most of the performance impact. Found and fixed by Astra.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7410\n\nNo functional change\n",
+    "subject": "Fix history prefetches"
+  },
+  {
+    "hash": "fb49a3cb64834e40073a2d55f9d16114b6772d22",
+    "short": "fb49a3cb",
+    "author": "anematode <timothy.herchen@gmail.com>",
+    "date": "2026-12-12T11:09:30Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/fb49a3cb64834e40073a2d55f9d16114b6772d22",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/fb49a3cb64834e40073a2d55f9d16114b6772d22.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/fb49a3cb64834e40073a2d55f9d16114b6772d22.tar.gz"
+      }
+    ],
+    "message": "Notes on accumulator splitting\n\nAdd some comments to clarify recurring confusions about this part of NNUE.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7407\n\nNo functional change\n",
+    "subject": "Notes on accumulator splitting"
+  },
+  {
+    "hash": "2c245709a2e42a08dcf03a207742fc65d46042c4",
+    "short": "2c245709",
+    "author": "SanityEclipse000 <maksym.nikbakht@gmail.com>",
+    "date": "2026-12-12T11:09:02Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/2c245709a2e42a08dcf03a207742fc65d46042c4",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/2c245709a2e42a08dcf03a207742fc65d46042c4.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/2c245709a2e42a08dcf03a207742fc65d46042c4.tar.gz"
+      }
+    ],
+    "message": "Name the two correction history types directly\n\nCorrectionHistory<T> with the CorrHistType enum and the CorrHistTypedef\nhelper is only ever used for two types. This replaces the whole thing with\ntwo plain aliases, PieceToCorrectionHistory and ContinuationCorrectionHistory,\nso you can see what the types are without going through the template.\n\nThe compiled binary is byte-identical to master.\n\nFound with the help of Claude Code, checked and measured by me.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7402\n\nNo functional change\n",
+    "subject": "Name the two correction history types directly"
+  },
+  {
+    "hash": "88fe5abc36306871c210e26f499b470921662221",
+    "short": "88fe5abc",
+    "author": "cDurham <47431093+cDurham@users.noreply.github.com>",
+    "date": "2026-12-12T11:08:33Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/88fe5abc36306871c210e26f499b470921662221",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/88fe5abc36306871c210e26f499b470921662221.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/88fe5abc36306871c210e26f499b470921662221.tar.gz"
+      }
+    ],
+    "message": "Faster movepick sorting on targets without AVX512\n\nGive gcc and clang builds with SSE2, AVX2 or NEON a MoveSorter. AVX512 keeps its own sorter, unchanged. MSVC and targets without SIMD keep the insertion sort.\n\nMoves at or above the limit are gathered with a branchless filter, and each is written to the position given by its rank. The rank compares use generic vector types (`__attribute__((vector_size))`) in tiers of 8, 16 and 32 moves, so there are no intrinsics and no per-compiler code. Ties keep their original order, so the result is the one the insertion sort produces.\n\nnps vs master under SMT (two instances on both threads of one P-core), i9-12900K, profile-build, paired, 50 to 60 rounds, 95% CI:\n\n| compiler | AVX2 | x86-64 |\n|---|---|---|\n| gcc 10.5 | +0.49 \u00b10.23 | +0.34 \u00b10.07 |\n| gcc 11.5 | +0.21 \u00b10.28 | +0.89 \u00b10.22 |\n| gcc 12.5 | +0.70 \u00b10.33 | \u22120.86 \u00b10.18 |\n| gcc 13.5 | +0.97 \u00b10.29 | +1.23 \u00b10.39 |\n| gcc 14.4 | +0.77 \u00b10.22 | +0.66 \u00b10.30 |\n| gcc 15.3 | +1.18 \u00b10.29 | +0.45 \u00b10.18 |\n| gcc 16.2 | +1.27 \u00b10.33 (avxvnni) | +0.26 \u00b10.06 |\n| clang 22.1 | +1.82 \u00b10.35 (avxvnni) | +0.35 \u00b10.19 |\n\nclang 22.1 `x86-64-sse41-popcnt`: +0.75 \u00b10.22.\n\nPer bench on gcc 16 and clang 22: 3.9M to 4.8M fewer branch mispredictions for 55M to 176M more instructions.\n\nOn gcc 12 `x86-64` a cycle profile puts the loss in NNUE code, which this does not touch.\n\nNot timed on ARM (gcc 14 and clang 19 compile the rank loop to NEON compares). Older clang not measured.\n\nPassed STC on workers without AVX512:\nLLR: 2.95 (-2.94,2.94) <0.00,2.00>\nTotal: 174304 W: 43918 L: 43441 D: 86945\nPtnml(0-2): 167, 18393, 49553, 18874, 165\nhttps://tests.stockfishchess.org/tests/view/6b1245849f65cf9079e283b7\n\nThe test ran on 1df9781. The last commit only fixes the build where `long` is 32 bits.\n\nwasm takes this path too (`-msimd128`, `USE_SSE2`). PR merged onto master feb944e2 vs master, `bench`, M1 Max, emscripten 7.0.4, paired, 50 rounds, 95% CI:\n\n| runtime | build | speedup |\n|---|---|---|\n| node 26.8 (V8) | wasm32 | +0.37 \u00b10.33 |\n| node 26.8 (V8) | wasm32-relaxed-simd | +0.69 \u00b10.37 |\n| Firefox 161 | wasm32 | +0.87 \u00b10.61 |\n| Safari 18.6 | wasm32 | +0.53 \u00b10.64 (rounds 2 to 50; round 1 was a cold start, median of all 50 +0.39) |\n\nBench matches master on every build, and a debug wasm32 build (asserts on) passes bench.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7382\n\nNo functional change\n\nCo-authored-by: cDurham <47431093+cdurham@users.noreply.github.com>\n",
+    "subject": "Faster movepick sorting on targets without AVX512"
+  },
+  {
     "hash": "feb944e2d7a5549e46a7fa741422e2729b4be706",
     "short": "feb944e2",
     "author": "FauziAkram <fauzi.dabat@hotmail.com>",
