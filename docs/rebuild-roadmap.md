@@ -14,7 +14,6 @@ Generated Astro drafts from the first migration are kept in `legacy/astro-drafts
 
 These tools are low-workflow and are suitable for the first Astro release pass:
 
-- `software`: static catalog of pinned software download links.
 - `pgn-downloads`: static table plus a local TypeScript filter.
 - `pgn-info`: local PGN text/file analysis, now owned by `src/scripts/pgn-info.ts`.
 - `board-colors`: self-contained board palette generator.

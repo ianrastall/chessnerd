@@ -11,7 +11,7 @@ export const categoryLabels: Record<ToolCategory, string> = {
 export const categoryDescriptions: Record<ToolCategory, string> = {
   analysis: 'Interactive chess utilities for boards, PGNs, and engine play.',
   data: 'Downloadable archives, player datasets, and public chess data browsers.',
-  reference: 'Chess opening, engine, software, and development references.'
+  reference: 'Chess opening and engine references.'
 };
 
 export function categoryHref(category: ToolCategory): string {
@@ -112,14 +112,6 @@ export const tools: ToolMeta[] = [
     category: 'analysis',
     description: 'Analyze an uploaded PGN file to summarize tags, players, openings, and results.',
     featured: true
-  },
-  {
-    id: 'software',
-    name: 'Software catalogue',
-    href: '/software.html',
-    icon: 'inventory_2',
-    category: 'reference',
-    description: 'Jupiter chess programs, databases, engine interfaces, training software, PGN utilities and developer libraries.'
   },
   {
     id: 'stockfish-commits',

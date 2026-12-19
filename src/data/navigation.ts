@@ -12,10 +12,9 @@ export const navigation = [
     {name:'Opening explorer',href:'/eco-code.html',keywords:'eco codes'},
     {name:'Play an engine',href:'/play-engine.html',keywords:'game board lozza'},
     {name:'Board colors',href:'/board-colors.html',keywords:'palette'}]},
-  { name:'Engines & software', icon:'engines', links:[
+  { name:'Engines', icon:'engines', links:[
     {name:'Engine releases',href:'/engines.html'},
-    {name:'Stockfish commits',href:'/stockfish-commits.html'},
-    {name:'Software catalogue',href:'/software.html',keywords:'software downloads installers apps'}]},
+    {name:'Stockfish commits',href:'/stockfish-commits.html'}]},
   { name:'Developer reference', icon:'developer', links:[
     {name:'Chess.com API',href:'/chesscom-api.html'}]}
 ] as const;

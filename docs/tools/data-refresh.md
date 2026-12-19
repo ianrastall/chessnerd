@@ -95,7 +95,7 @@ These only mirror and validate published metadata; new PGNs are added in the arc
 | FIDE Player Profiles | Built and published by the separate `fide-players` repository | Nothing to refresh here; see `docs/tools/fide-player-profiles.md`. |
 | Tournament Archive | `python scripts/build_tournament_archive_zip.py <tournament>.ctml` → ZIP plus `public/data/tournament-archive/manifest.json` | Then run `python scripts/update_tournament_player_counts.py <PgnTours checkout>` to verify ZIPs and refresh roster counts. |
 | ECO Codes | `python scripts/eco/build_openings.py` (sources in `scripts/eco/sources/`) → `public/data/eco-code/openings.json` | Only when the opening sources change. |
-| Software Catalog, Chess.com API reference | Edited in their `.astro` pages | Static content. |
+| Chess.com API reference | Edited in its `.astro` page | Static content. |
 
 ## Adding a scheduled job
 
