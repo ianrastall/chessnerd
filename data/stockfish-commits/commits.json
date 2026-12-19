@@ -1,5 +1,404 @@
 [
   {
+    "hash": "a7af0dc93bb5091a3b9096d169a8877c2a49383d",
+    "short": "a7af0dc9",
+    "author": "Joey <31147609+joeyhlu@users.noreply.github.com>",
+    "date": "2026-12-19T09:02:03Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/a7af0dc93bb5091a3b9096d169a8877c2a49383d",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/a7af0dc93bb5091a3b9096d169a8877c2a49383d.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/a7af0dc93bb5091a3b9096d169a8877c2a49383d.tar.gz"
+      }
+    ],
+    "message": "Read the weights of the affine layers in bulk\n\nRead the weights of the affine layers in bulk instead of one at a time.\nStartup is about 28 ms faster (167 ms -> 139 ms on an i7-11700F).\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7468\n\nNo functional change\n",
+    "subject": "Read the weights of the affine layers in bulk"
+  },
+  {
+    "hash": "fe7fd5b10dfcdf0b1f7a7164fd2e734cf2c0165f",
+    "short": "fe7fd5b1",
+    "author": "87 <dev@87flowers.com>",
+    "date": "2026-12-19T09:01:38Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/fe7fd5b10dfcdf0b1f7a7164fd2e734cf2c0165f",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/fe7fd5b10dfcdf0b1f7a7164fd2e734cf2c0165f.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/fe7fd5b10dfcdf0b1f7a7164fd2e734cf2c0165f.tar.gz"
+      }
+    ],
+    "message": "Speed up TI by calculating threat updates in rayspace (AVX512 implementation)\n\nThis is an AVX512 implementation of threat updates using ray space, also colloquially known as \"lilytech\".\n\nWe transform the mailbox relative to each focus square into ray space. The focus squares are the `from` and `to` square of a move. This allows for efficient branch-free computation of the threats in this transformed coordinate space. A more detailed write-up of this basic idea can be found here:\nhttps://87flowers.com/threat-geometry/#vector-incremental\n\nThis PR goes beyond the above documented method, and also does exclusion of threats to reduce filtering later on during feature index generation; see the tables `OutgoingInclusions` and `IncomingInclusions`, which encode valid piece-piece relationships and are used for this filtering.\n\nPassed STC\nLLR: 2.93 (-2.94,2.94) <0.00,2.00>\nTotal: 27168 W: 6900 L: 6629 D: 13639\nPtnml(0-2): 15, 2695, 7901, 2950, 23\nhttps://tests.stockfishchess.org/tests/view/6b2447c301de54bfcf119c86\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7467\n\nNo functional change\n",
+    "subject": "Speed up TI by calculating threat updates in rayspace (AVX512 implementation)"
+  },
+  {
+    "hash": "5ba75d65a32afe3cffcc0a2e1aed4cf266e5bd02",
+    "short": "5ba75d65",
+    "author": "FauziAkram <fauzi.dabat@hotmail.com>",
+    "date": "2026-12-19T09:01:00Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/5ba75d65a32afe3cffcc0a2e1aed4cf266e5bd02",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/5ba75d65a32afe3cffcc0a2e1aed4cf266e5bd02.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/5ba75d65a32afe3cffcc0a2e1aed4cf266e5bd02.tar.gz"
+      }
+    ],
+    "message": "Remove unreached enum and switch case\n\nIn `SharedMemoryBackend::initialize()`, failure to allocate large pages immediately falls back to normal pages via `CreateFileMappingA`. If that fallback fails, `Status::FileMappingError` is set. `LargePageAllocationError` is never assigned, rendering its enum value and `switch` case completely unreachable.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7466\n\nNo functional change\n",
+    "subject": "Remove unreached enum and switch case"
+  },
+  {
+    "hash": "4931c71da9eea842d630ea34600788a324070ffb",
+    "short": "4931c71d",
+    "author": "mstembera <5421953+mstembera@users.noreply.github.com>",
+    "date": "2026-12-19T08:59:46Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/4931c71da9eea842d630ea34600788a324070ffb",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/4931c71da9eea842d630ea34600788a324070ffb.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/4931c71da9eea842d630ea34600788a324070ffb.tar.gz"
+      }
+    ],
+    "message": "Unify common logic in main search and qsearch\n\nI asked Astra to find likely unintended code divergences between search() and qsearch().\n\nSTC: https://tests.stockfishchess.org/tests/view/6b220b5001de54bfcf119a52\nLLR: 2.95 (-2.94,2.94) <-1.75,0.25>\nTotal: 78368 W: 19659 L: 19500 D: 39209\nPtnml(0-2): 77, 8011, 22842, 8184, 70\n\nHere are the corresponding places in search() and qsearch():\n812 \u2194 1684 \u2014 Assertion placement and operand order\n919 \u2194 1761 \u2014 BOUND_NONE for eval-only TT entries\n1554 \u2194 1846 \u2014 PV comment capitalization\n1558 \u2194 1850 \u2014 Move cutoff: value < beta, with fail-high in the else branch\n1565 \u2194 1851 \u2014 Alpha update\n1587 \u2194 1877 \u2014 Fail-high smoothing: check !is_decisive(bestValue) before bestValue > beta\n1674 \u2014 Updated quiescence search documentation; no direct counterpart.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7423\n\nNo functional change\n",
+    "subject": "Unify common logic in main search and qsearch"
+  },
+  {
+    "hash": "fc004657c21e21d2df909a40fb0886e48dfd0a37",
+    "short": "fc004657",
+    "author": "mstembera <5421953+mstembera@users.noreply.github.com>",
+    "date": "2026-12-19T08:59:00Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/fc004657c21e21d2df909a40fb0886e48dfd0a37",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/fc004657c21e21d2df909a40fb0886e48dfd0a37.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/fc004657c21e21d2df909a40fb0886e48dfd0a37.tar.gz"
+      }
+    ],
+    "message": "Optimize general NNUE evaluation by ~240%\n\nThese were some low hanging fruit for ARCH=general-64\n\n\u2022\tTranspose affine weights for contiguous memory access.\n\u2022\tUse 64-bit SWAR for nonzero input detection.\n\u2022\tUse a dense dot product for the single-output layer.\n\u2022\tTile accumulator updates for auto-vectorization (32/16 lanes).\n\u2022\tUse 32-bit multiplication in squared ReLU.\n\nBesides the actual speed up maybe this paves the way to removing some very old ARCHs.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7439\n\nNo functional change\n",
+    "subject": "Optimize general NNUE evaluation by ~240%"
+  },
+  {
+    "hash": "84420a41c37c5a9581a3bdeea5165ba13c2135c0",
+    "short": "84420a41",
+    "author": "Syine Mineta <skdty87@gmail.com>",
+    "date": "2026-12-18T21:21:04Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/84420a41c37c5a9581a3bdeea5165ba13c2135c0",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/84420a41c37c5a9581a3bdeea5165ba13c2135c0.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/84420a41c37c5a9581a3bdeea5165ba13c2135c0.tar.gz"
+      }
+    ],
+    "message": "Route quiet moves with a displacement map\n\nThere are a few improvements found by me and @anematode, however the estimated Elo gain is lower than the initial version, so leaving it as a future task for now.\n(https://tests.stockfishchess.org/tests/view/6b2304d501de54bfcf119b21)\n\nThe summary of the patch is added altogether, represented as a diagram in comments.\n\nPassed STC:\nLLR: 2.97 (-2.94,2.94) <0.00,2.00>\nTotal: 53376 W: 13477 L: 13164 D: 26735\nPtnml(0-2): 33, 5543, 15232, 5838, 42\nhttps://tests.stockfishchess.org/tests/view/6b215d2201de54bfcf119983\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7465\n\nNo functional change\n",
+    "subject": "Route quiet moves with a displacement map"
+  },
+  {
+    "hash": "e0d8682a2726da104c163e3de1eaa564e27b5651",
+    "short": "e0d8682a",
+    "author": "Disservin <disservin.social@gmail.com>",
+    "date": "2026-12-18T21:20:13Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/e0d8682a2726da104c163e3de1eaa564e27b5651",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/e0d8682a2726da104c163e3de1eaa564e27b5651.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/e0d8682a2726da104c163e3de1eaa564e27b5651.tar.gz"
+      }
+    ],
+    "message": "Search Cleanup\n\nA combination of patches to cleanup things in search and to get rid of some nested logic.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7463\n\nNo functional change\n",
+    "subject": "Search Cleanup"
+  },
+  {
+    "hash": "c1dc534fc2b54d191de3a0bb1aee3c9a02c44b05",
+    "short": "c1dc534f",
+    "author": "Carlos Esparza <ca2010es@gmail.com>",
+    "date": "2026-12-18T21:19:46Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/c1dc534fc2b54d191de3a0bb1aee3c9a02c44b05",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/c1dc534fc2b54d191de3a0bb1aee3c9a02c44b05.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/c1dc534fc2b54d191de3a0bb1aee3c9a02c44b05.tar.gz"
+      }
+    ],
+    "message": "Don't declare per-move variables in (q)search globally\n\nalso declare constant variables as const.\n\nThe per-move variables are givesCheck, capture, movedPiece. Some lines are moved to group more variable initializations together.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7457\n\nNo functional change\n",
+    "subject": "Don't declare per-move variables in (q)search globally"
+  },
+  {
+    "hash": "58531ebdcf992e434fc3f6ddfcb78e1c9dc11cbb",
+    "short": "58531ebd",
+    "author": "Joey <31147609+joeyhlu@users.noreply.github.com>",
+    "date": "2026-12-18T21:19:21Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/58531ebdcf992e434fc3f6ddfcb78e1c9dc11cbb",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/58531ebdcf992e434fc3f6ddfcb78e1c9dc11cbb.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/58531ebdcf992e434fc3f6ddfcb78e1c9dc11cbb.tar.gz"
+      }
+    ],
+    "message": "Collapse shared memory before writing the network\n\nCollapse the shared memory into huge pages before writing the network, so Linux no longer faults in every small page and then copies it.\nStartup is about 70 ms faster (267 ms -> 196 ms in an Ubuntu 24.04 VM on an i7-11700F), with the same nps.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7456\n\nNo functional change\n",
+    "subject": "Collapse shared memory before writing the network"
+  },
+  {
+    "hash": "5898814ffa082bec2b006cf0778f10d26f23b92b",
+    "short": "5898814f",
+    "author": "Sebastian Drazsky <345443044+sebastiandrazsky@users.noreply.github.com>",
+    "date": "2026-12-18T21:18:39Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/5898814ffa082bec2b006cf0778f10d26f23b92b",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/5898814ffa082bec2b006cf0778f10d26f23b92b.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/5898814ffa082bec2b006cf0778f10d26f23b92b.tar.gz"
+      }
+    ],
+    "message": "Fix endless Syzygy PV extension with Syzygy50MoveRule=false\n\nWith `Syzygy50MoveRule=false`, `syzygy_extend_pv()` can loop forever, so the engine never sends `bestmove`, not even after `stop`. Only a search with a clock and without nodestime is cut short, by the Move Overhead limit.\n\nThere are two cases.\n\n**1. Only WDL tables for the material on the board.** The extension is meant to play moves only with DTZ (#5414), but its bail-out tests `config.cardinality > 0`, which `rank_root_moves()` keeps only when DTZ is missing and the side to move wins. So lines are still extended with WDL-ranked moves for a side that loses or draws. With the rule off, `root_probe_wdl()` ranks every move that reaches a 50-move counter of 100 as a draw, and the PV then walks through \"drawn\" positions without end:\n\n```\nsetoption name SyzygyPath value <3-4-man WDL files only>\nsetoption name Syzygy50MoveRule value false\nposition fen 8/8/8/2k5/3R4/5K2/8/8 w - - 94 150\ngo depth 10\n```\n\n**2. With any tables.** Since 6c7c5c7e (#5814) the loop has no draw exit when the rule is off, so it does not end once the best move only draws, which can happen after repetitions:\n\n```\nsetoption name Syzygy50MoveRule value false\nposition fen 2k5/8/3P4/2K5/8/8/8/8 w - - 0 100 moves c5c6 c8b8 c6b5 b8c8 b5c6 c8b8 c6c5\ngo depth 8\n```\n\nBlack draws with b8c8, because White's only winning move c5c6 would then repeat a position for the third time.\n\n**Fix**\n- The extension plays a move only when the moves were ranked with DTZ (new `Config::dtzRanked`), as @robertnurnberg suggested.\n- A best move that only draws ends the line as a draw when it cannot be followed (no DTZ, or the rule off).\n- `root_probe_wdl()` guards its draw check as `root_probe()` has since #5814. Without the guard, with only WDL tables and the rule off, master shows cp 0 for the won `8/8/8/2k5/3R4/5K2/8/8 w - - 99 150`.\n- The final draw check respects the option.\n\nMoves are now played only from DTZ-ranked positions, and with the rule off only from decisive ones, so DTZ decreases along the line.\n\nThe WDL check of the search PV still runs without DTZ. Skipping the whole function instead would show some draws as decisive, e.g. -20000 for b8c8 above with only WDL tables. I can change it if you prefer that.\n\n**Testing** (3-4-man tables)\n- Rule off: no hangs in 8734 searches, where master hangs on 478. From FEN roots, every score agreed with the tablebase value (25,378 searches).\n- Rule on with DTZ tables: output identical to master in 800 searches. This holds by construction, since `dtzRanked` then equals `rootInTB`.\n- Rule on with only WDL tables: the PV is no longer extended past the verified search PV. Because the search follows the previous PV, 441 of 2340 searches differ, and 23 of them in a reported score. In 20 of these, near the 50-move limit, master showed cp 0 for a TB win or loss that the rule draws; this patch shows the TB score, as master already does in similar positions.\n\nTwo tests are added to `TestSyzygy`. Both hang on master.\n\nThis touches code that #7365 moves. I can rebase whichever lands second.\n\nNo functional change with the default `Syzygy50MoveRule=true` when DTZ tables are present.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7454\n\nNo functional change\n",
+    "subject": "Fix endless Syzygy PV extension with Syzygy50MoveRule=false"
+  },
+  {
+    "hash": "a5b0d449b69e1dfa3ccc35183a42c89c8913d9bc",
+    "short": "a5b0d449",
+    "author": "Sebastian Drazsky <345443044+sebastiandrazsky@users.noreply.github.com>",
+    "date": "2026-12-18T21:17:07Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/a5b0d449b69e1dfa3ccc35183a42c89c8913d9bc",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/a5b0d449b69e1dfa3ccc35183a42c89c8913d9bc.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/a5b0d449b69e1dfa3ccc35183a42c89c8913d9bc.tar.gz"
+      }
+    ],
+    "message": "Use milliseconds for originalTimeAdjust in nodestime\n\nWith the `nodestime` option, `TimeManagement::init` converts the clock to nodes, so `timeLeft` is a node count.\n`originalTimeAdjust` still takes `log10(timeLeft)` as if it were milliseconds. At `nodestime=60` this adds\n`0.3272 * log10(60) = 0.58` to `originalTimeAdjust`, which scales every optimum of the game. The other time\nconstants in `init` already divide by `scaleFactor` (via `scaledTime`); this patch does the same for\n`originalTimeAdjust`.\n\nOptimum at game start with nodestime=60, master / patched (Move Overhead 10; the 100+1 row is ply 20):\n\n| TC (nodestime=60) | master / patched |\n|---|---|\n| 10+0.1 | 1.61 |\n| 60+0.6 | 1.48 |\n| 100+1 | 1.46 (465374 vs 319795 nodes) |\n| 600+6 | 1.38 |\n\nWith the patch, originalTimeAdjust is the same as in the same game on the clock, and the optimum in nodes\ndivided by npmsec is within 1 ms of the clock optimum. Without nodestime scaleFactor is 1, so nothing changes.\n\nPassed STC (nodestime, both sides `Hash=16 nodestime=60`):\n```\nLLR: 2.94 (-2.94,2.94) <0.00,2.00>\nTotal: 3332 W: 960 L: 707 D: 1665\nPtnml(0-2): 1, 259, 900, 498, 8\n```\nhttps://tests.stockfishchess.org/tests/view/6b21f8a101de54bfcf119a49\n\nPassed LTC (nodestime, both sides `Hash=64 nodestime=60`):\n```\nLLR: 2.95 (-2.94,2.94) <0.50,2.50>\nTotal: 5908 W: 1588 L: 1347 D: 2973\nPtnml(0-2): 1, 470, 1770, 713, 0\n```\nhttps://tests.stockfishchess.org/tests/view/6b220e0e01de54bfcf119a55\n\nNo functional change without nodestime.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7451\n\nNo functional change\n",
+    "subject": "Use milliseconds for originalTimeAdjust in nodestime"
+  },
+  {
+    "hash": "97824b177ee22c3df6763963280f1ff7db37a7fd",
+    "short": "97824b17",
+    "author": "aciokie <aciokie@users.noreply.github.com>",
+    "date": "2026-12-18T21:16:41Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/97824b177ee22c3df6763963280f1ff7db37a7fd",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/97824b177ee22c3df6763963280f1ff7db37a7fd.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/97824b177ee22c3df6763963280f1ff7db37a7fd.tar.gz"
+      }
+    ],
+    "message": "Kill leftover engines before removing the temporary test directory\n\n## Problem\n\n`MiniTestFramework` chdirs into a `TemporaryDirectory` for each suite and starts the engine there. When a test fails, `stop_on_failure` re-raises out of `run()`:\n\n```python\nif self.stop_on_failure:\n    raise e\n```\n\nso `__run()` never reaches `afterAll()`, the engine is never told to `quit`, and it keeps the directory as its working directory. On Windows a running process holds a handle on its cwd, so the implicit cleanup then throws:\n\n```\nPermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '...\\tmph4d3tdpp'\n```\n\nThat exception escapes `run()`, so the whole run prints a traceback and dies **instead of the test summary**, and the exit status no longer reflects which tests failed. On Linux and macOS the unlink happens to succeed, so the same bug only silently orphans an engine process.\n\nReproducer on Windows, with a test that fails on purpose (pre-fix build `298f83a9`, which emits `info ... pv` with an empty pv):\n\n```\npython tests/instrumented.py --none --suites TestInteractive stockfish_298f83a9.exe\n```\n\nBefore: assertion, then `PermissionError` traceback, no summary.\nAfter: assertion, then\n\n```\nTest Summary\n    Test Suites: 0 passed, 1 failed, 1 total\n    Tests:      10 passed, 0 failed, 10 total\n```\n\n## Fix\n\nTrack the `Stockfish` instances that have not been closed yet and kill whatever is left before the temporary directory goes away:\n\n- `Stockfish.live_instances` \u2014 engines registered in `__init__`, removed in `close()`.\n- `Stockfish.terminate_leftovers()` \u2014 kills and reaps the remaining ones; a no-op for a suite that cleaned up properly (and for `cli` runs, which are already finished).\n- `MiniTestFramework.run()` \u2014 calls it in the `finally` that already restores the cwd, so it runs whether the suite passed, failed or raised.\n\nNo behaviour change for passing suites: every instance closed by `afterAll()`/`afterEach()` has already been removed from the list by the time `terminate_leftovers()` runs.\n\n## Verification\n\nPassing run, the six suites that need neither syzygy tables nor a Unix `diff`:\n\n```\nTest Suites: 6 passed, 0 failed, 6 total\nTests:      64 passed, 0 failed, 64 total\n```\n\nTests only (`tests/testing.py`), no engine change, so no Fishtest.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7450\n\nNo functional change\n",
+    "subject": "Kill leftover engines before removing the temporary test directory"
+  },
+  {
+    "hash": "64e2b0cea97b2a11243d6a738ac7b9cecf0dbe26",
+    "short": "64e2b0ce",
+    "author": "aciokie <aciokie@users.noreply.github.com>",
+    "date": "2026-12-18T21:16:16Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/64e2b0cea97b2a11243d6a738ac7b9cecf0dbe26",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/64e2b0cea97b2a11243d6a738ac7b9cecf0dbe26.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/64e2b0cea97b2a11243d6a738ac7b9cecf0dbe26.tar.gz"
+      }
+    ],
+    "message": "Add UCI contract tests for MultiPV, no-legal-move and stop handling\n\n## What changed\n\nAdds UCI contract tests to `TestInteractive` and tightens one existing test. Tests only, no engine change: `Bench` is unaffected.\n\nThe suite only ever asserted that a search *ended* with `bestmove`, so several UCI behaviours were unguarded even though related bugs were fixed recently (#7398, #7399). Every assertion below was first probed against a real build, then run through the suite.\n\n### MultiPV\n\n| Test | What it pins down |\n| --- | --- |\n| `test_multipv_setting` (tightened) | `MultiPV 4` really reports `multipv 1..4`, and every reported line carries a non-empty `pv` (before: only `bestmove` was asserted) |\n| `test_multipv_clamped_to_legal_moves` | `MultiPV 30` on `startpos` (20 legal moves) caps at `multipv 20` instead of overrunning |\n| `test_multipv_bestmove_matches_top_pv` | `bestmove` is the first move of the last `multipv 1` pv, also with several pv lines per iteration |\n\n### Positions without legal moves\n\n| Test | What it pins down |\n| --- | --- |\n| `test_bestmove_none_on_checkmate` | `info depth 0 score mate 0` then `bestmove (none)` |\n| `test_bestmove_none_on_stalemate` | stalemate is a draw: `info depth 0 score cp 0` then `bestmove (none)` |\n\n### Search control\n\n| Test | What it pins down |\n| --- | --- |\n| `test_go_ponder_returns_bestmove_on_stop` | a pondering search aborted with `stop` (not `ponderhit`) still answers `bestmove` |\n| `test_stop_without_search_keeps_engine_responsive` | `stop` with no search running is a no-op and does not swallow the next `isready` |\n| `test_searchmoves_restricts_root_moves` | with `searchmoves e2e4`, no pv may start with another move and `bestmove` must be `e2e4` |\n| `test_go_perft_startpos_node_count` | `go perft 1` / `go perft 2` on `startpos` report exactly 20 / 400 nodes |\n\n### Board and table state\n\n| Test | What it pins down |\n| --- | --- |\n| `test_position_with_moves_updates_board` | moves passed to `position` are applied; `d` shows the resulting FEN |\n| `test_ucinewgame_clears_transposition_table` | after a depth 12 search reports `hashfull > 0`, the first line after `ucinewgame` reports `hashfull 0` |\n| `test_show_wdl_option` | `UCI_ShowWDL` adds a `wdl` triple to info lines when enabled and nothing when not |\n\nOne behaviour change to an existing test: `test_ucinewgame_and_go_depth_9` enables `UCI_ShowWDL` and never restored it, so the option leaked into every later test in the suite (it is what made `test_show_wdl_option` fail at first). It now sets it back to `false`.\n\n## Determinism\n\n- `go depth 1` (not `go nodes`) is used for the MultiPV clamp test, so iteration 1 always completes and all 20 root moves are reported regardless of machine speed.\n- The ponder/stop test consumes one `info depth` line before sending `stop`, so it exercises \"stop a searching ponder\" rather than \"stop a search that never started\".\n- `ucinewgame` is followed by `isready`/`readyok` before the table is inspected, so the check is not racing the clear.\n- All MultiPV tests restore `MultiPV` to 1, and the WDL test restores `UCI_ShowWDL` to `false`.\n\n## Verification\n\nFull `TestInteractive` suite against a current master build:\n\n```\nTest Suites: 1 passed, 0 failed, 1 total\nTests:      38 passed, 0 failed, 38 total\n```\n\nThe MultiPV clamp and no-legal-move assertions also fail on the pre-fix build `298f83a9`, as expected for this bug family.\n\nNo Fishtest needed since this is tests only.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7449\n\nNo functional change\n",
+    "subject": "Add UCI contract tests for MultiPV, no-legal-move and stop handling"
+  },
+  {
+    "hash": "990f6b281ec3bfe182e18d728f338d5d59b6b371",
+    "short": "990f6b28",
+    "author": "SanityEclipse000 <maksym.nikbakht@gmail.com>",
+    "date": "2026-12-18T21:15:55Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/990f6b281ec3bfe182e18d728f338d5d59b6b371",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/990f6b281ec3bfe182e18d728f338d5d59b6b371.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/990f6b281ec3bfe182e18d728f338d5d59b6b371.tar.gz"
+      }
+    ],
+    "message": "Remove the unused net description\n\nNothing reads the description of the net since 5266764b, it was only there to write a net back out. So read_header() just skips it now and the plumbing goes away.\n\nLoading a good net, a truncated one, one with a wrong version, hash or description size, and a missing file gives the same output and exit code as before. export_net still writes the same file.\n\nFound with the help of Claude Code, checked and measured by me.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7447\n\nNo functional change\n",
+    "subject": "Remove the unused net description"
+  },
+  {
+    "hash": "7021e3fc11331fac53e00abbb38e0a895b432b77",
+    "short": "7021e3fc",
+    "author": "SanityEclipse000 <maksym.nikbakht@gmail.com>",
+    "date": "2026-12-18T21:15:30Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/7021e3fc11331fac53e00abbb38e0a895b432b77",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/7021e3fc11331fac53e00abbb38e0a895b432b77.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/7021e3fc11331fac53e00abbb38e0a895b432b77.tar.gz"
+      }
+    ],
+    "message": "Remove the followPV condition from IIR\n\nNodes on the PV of the previous iteration almost always have a TT move, so this condition almost never decides anything: in bench it blocks 22 reductions against 28191 applied ones, at depth 19 it is 55 against 702395.\n\nIt came in with e20ef7ed together with the followPV rule for quiet pruning. That one stays, it does a lot.\n\nPassed non-regression STC:\nLLR: 2.98 (-2.94,2.94) <-1.75,0.25>\nTotal: 406336 W: 101678 L: 101851 D: 202807\nPtnml(0-2): 394, 45380, 111800, 45193, 401\nhttps://tests.stockfishchess.org/tests/view/6b0f60429f65cf9079e280f1\n\nPassed non-regression LTC:\nLLR: 2.94 (-2.94,2.94) <-1.75,0.25>\nTotal: 114606 W: 28740 L: 28621 D: 57245\nPtnml(0-2): 10, 11619, 33927, 11736, 11\nhttps://tests.stockfishchess.org/tests/view/6b1b60aa34056ca0b2341fd8\n\nBoth ran on slightly older masters, it's rebased now.\n\nFound with the help of Claude Code, checked and measured by me.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7445\n\nBench: 2253975\n",
+    "subject": "Remove the followPV condition from IIR"
+  },
+  {
+    "hash": "42688830e336ac7fe722d7513c406bd7360de3bd",
+    "short": "42688830",
+    "author": "Joey <31147609+joeyhlu@users.noreply.github.com>",
+    "date": "2026-12-18T21:15:04Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/42688830e336ac7fe722d7513c406bd7360de3bd",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/42688830e336ac7fe722d7513c406bd7360de3bd.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/42688830e336ac7fe722d7513c406bd7360de3bd.tar.gz"
+      }
+    ],
+    "message": "Reject NumaPolicy CPU indices that do not exist\n\nReject NumaPolicy CPU indices that don't exist on the system, which made the engine exit on Linux and write out of bounds on Windows.\nAlso fix the range parsing loop never ending when the last index is SIZE_MAX.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7444\n\nNo functional change\n",
+    "subject": "Reject NumaPolicy CPU indices that do not exist"
+  },
+  {
+    "hash": "e3eb46621fda8f41ec2977b162434b4559655be1",
+    "short": "e3eb4662",
+    "author": "mstembera <5421953+mstembera@users.noreply.github.com>",
+    "date": "2026-12-18T21:14:27Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/e3eb46621fda8f41ec2977b162434b4559655be1",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/e3eb46621fda8f41ec2977b162434b4559655be1.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/e3eb46621fda8f41ec2977b162434b4559655be1.tar.gz"
+      }
+    ],
+    "message": "Retire x86-64-modern, x86-64-ssse3, and x86-64-sse3-popcnt\n\nAs suggested here https://github.com/official-stockfish/Stockfish/pull/7439#issuecomment-7689337724\n\n@vondele Couple of questions:\n1) x86-64-modern has been remapped from x86-64-sse41-popcnt to x86-64-ssse3.  Should we just remove x86-64-modern instead?  It has been labeled as deprecated since July 2023.\n2) Should we change x86-32-sse41-popcnt to x86-32-ssse3 for consistency?\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7441\n\nNo functional change\n",
+    "subject": "Retire x86-64-modern, x86-64-ssse3, and x86-64-sse3-popcnt"
+  },
+  {
+    "hash": "217b9466dee86833f8349e63b79fefd1503982eb",
+    "short": "217b9466",
+    "author": "FauziAkram <fauzi.dabat@hotmail.com>",
+    "date": "2026-12-18T21:13:59Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/217b9466dee86833f8349e63b79fefd1503982eb",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/217b9466dee86833f8349e63b79fefd1503982eb.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/217b9466dee86833f8349e63b79fefd1503982eb.tar.gz"
+      }
+    ],
+    "message": "Remove unused name_ member and name() accessor\n\nshared_dir_ hashes the constructor argument name directly, while name_ stores an extra copy of the string that is never read anywhere.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7436\n\nNo functional change\n",
+    "subject": "Remove unused name_ member and name() accessor"
+  },
+  {
+    "hash": "666af41fcd7b224018958010e737c329a1e0a362",
+    "short": "666af41f",
+    "author": "noobpwnftw <noobpwnftw@users.noreply.github.com>",
+    "date": "2026-12-18T21:13:29Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/666af41fcd7b224018958010e737c329a1e0a362",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/666af41fcd7b224018958010e737c329a1e0a362.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/666af41fcd7b224018958010e737c329a1e0a362.tar.gz"
+      }
+    ],
+    "message": "Fix MultiPV TB assert after a stopped search\n\nWhen a node or time limit stops an iteration, the root move being\nsearched may not have a score yet and stays at -VALUE_INFINITE. The\nMultiPV ordering with TBs (#7389) reads that as a proven mated-in\nscore, and the new assert fails, e.g. with 3-4-man Syzygy tables:\n\n  setoption name MultiPV value 4\n  position fen 2k5/8/8/8/8/8/1PK5/8 w - - 0 1\n  go nodes 100\n\nOnly a completed search proves a mate, so skip the tbRank adjustment\nwhen search was stopped. Adds that case to the instrumented tests.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7434\n\nNo functional change\n",
+    "subject": "Fix MultiPV TB assert after a stopped search"
+  },
+  {
     "hash": "84eda064146c63fa3b75464ad423d6bffce4d659",
     "short": "84eda064",
     "author": "FauziAkram <fauzi.dabat@hotmail.com>",
