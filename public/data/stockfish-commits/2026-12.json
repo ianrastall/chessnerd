@@ -2,6 +2,237 @@
   "month": "2026-12",
   "commits": [
     {
+      "hash": "358d194869379c360bc59992efd73783fbd203ee",
+      "short": "358d1948",
+      "author": "FauziAkram <fauzi.dabat@hotmail.com>",
+      "date": "2026-12-21T14:30:37Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/358d194869379c360bc59992efd73783fbd203ee",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/358d194869379c360bc59992efd73783fbd203ee.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/358d194869379c360bc59992efd73783fbd203ee.tar.gz"
+        }
+      ],
+      "message": "Remove a redundant condition\n\nWe ran a non-reg test since, as @AnvilFx noticed, it can be functional in positions with mate scores. If the null search returns a mate/TB win score >= beta, the if is skipped because of !is_win, and nullValue < beta used to keep nearnull out of that case. Testcase:\nposition fen 7r/rp1bkppp/4p3/3nq3/p6P/1PP1bP2/1K2N1P1/2R5 b - - 2 25, go depth 12\nbefore: cp 2413, 9657 nodes. after: mate 6, 10310 nodes.\n\nIt goes both ways (sometimes shorter mates, sometimes longer).\n\nPassed STC non-reg:\nLLR: 2.94 (-2.94,2.94) <-1.75,0.25>\nTotal: 363904 W: 90728 L: 90856 D: 182320\nPtnml(0-2): 348, 37973, 105439, 37843, 349\nhttps://tests.stockfishchess.org/tests/view/6b199448da4dd97e45caa742\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7484\n\nNo functional change\n",
+      "subject": "Remove a redundant condition"
+    },
+    {
+      "hash": "468ae11e400a59c0d6a2f4c0701bd3880759cb4c",
+      "short": "468ae11e",
+      "author": "AnvilFx <348530786+AnvilFx@users.noreply.github.com>",
+      "date": "2026-12-21T14:30:14Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/468ae11e400a59c0d6a2f4c0701bd3880759cb4c",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/468ae11e400a59c0d6a2f4c0701bd3880759cb4c.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/468ae11e400a59c0d6a2f4c0701bd3880759cb4c.tar.gz"
+        }
+      ],
+      "message": "Hindsight depth increase for a record eval gain\n\nA reduced move whose static eval gain beats that of every reduced\nsibling searched before it gets one ply back, in the hindsight step.\nThe moves of a singular search are left out, so they cannot fill the\nrecord before the main move loop starts.\n\nPassed STC:\nLLR: 2.95 (-2.94,2.94) <0.00,2.00>\nTotal: 213760 W: 53804 L: 53252 D: 106704\nPtnml(0-2): 221, 24426, 57029, 24988, 216\nhttps://tests.stockfishchess.org/tests/view/6b0e1edb9f65cf9079e27d70\n\nPassed LTC:\nLLR: 2.94 (-2.94,2.94) <0.50,2.50>\nTotal: 390906 W: 98553 L: 97551 D: 194802\nPtnml(0-2): 50, 39938, 114463, 40964, 38\nhttps://tests.stockfishchess.org/tests/view/6b1550aa80f3ba5e49ec6c18\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7481\n\nBench: 2363272\n",
+      "subject": "Hindsight depth increase for a record eval gain"
+    },
+    {
+      "hash": "7323f328d1391becfb92c4e855c88aa68ce1d9f1",
+      "short": "7323f328",
+      "author": "dav1312 <63931154+dav1312@users.noreply.github.com>",
+      "date": "2026-12-21T13:02:38Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/7323f328d1391becfb92c4e855c88aa68ce1d9f1",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/7323f328d1391becfb92c4e855c88aa68ce1d9f1.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/7323f328d1391becfb92c4e855c88aa68ce1d9f1.tar.gz"
+        }
+      ],
+      "message": "Simplify Stockfish installation on Android\n\nAdd CI workflow to package and publish an Android APK, it packages the compiled arm64-universal binary into an Open Exchange Android APK using chessenginesupport-androidlib.\n\nThe resulting App allows for easier installation of Stockfish on Android devices, with the engine automatically discovered in a suitable app such as DroidFish or Chessis. The app, once installed, can be used to check for engine updates.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7437\n\nNo functional change\n\nCo-authored-by: Joost VandeVondele <joost.vandevondele@gmail.com>\n",
+      "subject": "Simplify Stockfish installation on Android"
+    },
+    {
+      "hash": "10aa82cd333ff871131e6f5f679ae766868ec93f",
+      "short": "10aa82cd",
+      "author": "Disservin <disservin.social@gmail.com>",
+      "date": "2026-12-20T20:58:08Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/10aa82cd333ff871131e6f5f679ae766868ec93f",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/10aa82cd333ff871131e6f5f679ae766868ec93f.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/10aa82cd333ff871131e6f5f679ae766868ec93f.tar.gz"
+        }
+      ],
+      "message": "Small AVX512ICL Speedup\n\n-funroll-loops helped in the past on avx2, but no we force unroll a couple of things so this seems to hurt here the most and avx2 is neutral with that. We should check other archs whether we can simply remove it all together.\n\nAlso simplify find_closest(): we only keep the occupied squares at the end, so the XOR isn't needed and a single AND-NOT does the same job with one instruction less.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7477\n\nNo functional change\n",
+      "subject": "Small AVX512ICL Speedup"
+    },
+    {
+      "hash": "83a8f8c6ff6d0a7ad5799d410df8893d1a896a78",
+      "short": "83a8f8c6",
+      "author": "FauziAkram <fauzi.dabat@hotmail.com>",
+      "date": "2026-12-20T20:57:44Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/83a8f8c6ff6d0a7ad5799d410df8893d1a896a78",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/83a8f8c6ff6d0a7ad5799d410df8893d1a896a78.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/83a8f8c6ff6d0a7ad5799d410df8893d1a896a78.tar.gz"
+        }
+      ],
+      "message": "Eliminate Redundant 64-bit Masking in PRNG Helper\n\nIn `Zobrist::generate_keys()`, the pseudo-random generator state `s` is of type `u64` (`std::uint64_t`), and `Key` is an alias for `u64`. The operations `(s << 25) & 0xFFFFFFFFFFFFFFFFULL` and `(s * 2685821657736338717ULL) & 0xFFFFFFFFFFFFFFFFULL` perform a bitwise AND with a 64-bit all-ones mask on an already unsigned 64-bit integer, which is completely redundant. Removing the mask operations matches the clean implementation found in `PRNG::rand64()` in `misc.h`.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7475\n\nNo functional change\n",
+      "subject": "Eliminate Redundant 64-bit Masking in PRNG Helper"
+    },
+    {
+      "hash": "3ce968faa89695329f2f55138a12be50814fa526",
+      "short": "3ce968fa",
+      "author": "Disservin <disservin.social@gmail.com>",
+      "date": "2026-12-20T20:57:21Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/3ce968faa89695329f2f55138a12be50814fa526",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/3ce968faa89695329f2f55138a12be50814fa526.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/3ce968faa89695329f2f55138a12be50814fa526.tar.gz"
+        }
+      ],
+      "message": "Assorted AVX2 speedups and search\n\nA bunch of small speedups, mostly for plain AVX2/BMI2 builds.\n\nNNUE\n- Stop pairing weight rows on plain AVX2. Doing one row at a time is simpler\n  and the hot update function gets less than half as big\n- Do the piece-square updates before the threat loops. GCC then keeps the\n  accumulator in registers instead of copying it around\n- A few smaller things in the sparse layer, the activation and the layer\n  stack selection\n\nMove ordering\n- Count with movemask + popcnt in the AVX2 sorter, and skip partitioning for\n  captures and evasions since every move qualifies anyway\n- Handle two move lists with a simple swap\n\nSearch / TT / threats\n- Replace the division in the LMR history term with a multiply\n- Read the depth and flag bytes once on TT hits instead of twice\n- Simplify compute_threats() a bit\n\nPassed STC:\nhttps://tests.stockfishchess.org/tests/view/6b24480501de54bfcf119c88\nLLR: 2.94 (-2.94,2.94) <0.00,2.00>\nTotal: 45696 W: 11587 L: 11284 D: 22825\nPtnml(0-2): 34, 4796, 12888, 5093, 37\n\nMeasured on Ryzen 9 5950X\n\n| | Branch vs master | 95% CI |\n|---|---:|---:|\n| Speed, 1 instance on an otherwise idle machine | **+2.1%** | [+1.1%, +3.1%] |\n| Speed, 32 instances at once | **+4.6%** | [+3.8%, +5.4%] |\n| Instructions per bench | **-309M (-1.68%)** | |\n\nMuch of this was driven via completely via GPT Astra.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7474\n\nNo functional change\n",
+      "subject": "Assorted AVX2 speedups and search"
+    },
+    {
+      "hash": "6b78dea35d6578621d00499e6198b743e42203c5",
+      "short": "6b78dea3",
+      "author": "mstembera <5421953+mstembera@users.noreply.github.com>",
+      "date": "2026-12-20T20:56:50Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/6b78dea35d6578621d00499e6198b743e42203c5",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/6b78dea35d6578621d00499e6198b743e42203c5.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/6b78dea35d6578621d00499e6198b743e42203c5.tar.gz"
+        }
+      ],
+      "message": "Simplify route_quiets()\n\nSTC: https://tests.stockfishchess.org/tests/view/6b25b485356dabb25c64b884\nLLR: 2.96 (-2.94,2.94) <-1.75,0.25>\nTotal: 31968 W: 8147 L: 7938 D: 15883\nPtnml(0-2): 21, 3312, 9118, 3503, 30\n\nShould also be a small speedup.  Maybe someone w/ an Ice Lake machine can bench.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7472\n\nNo functional change\n",
+      "subject": "Simplify route_quiets()"
+    },
+    {
+      "hash": "b1663e8cc26939dad4b47dc3da8713390fa9ea6d",
+      "short": "b1663e8c",
+      "author": "Bartosz Paprzycki <poczta@bpaprzycki.pl>",
+      "date": "2026-12-20T20:56:25Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/b1663e8cc26939dad4b47dc3da8713390fa9ea6d",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/b1663e8cc26939dad4b47dc3da8713390fa9ea6d.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/b1663e8cc26939dad4b47dc3da8713390fa9ea6d.tar.gz"
+        }
+      ],
+      "message": "Fix WebAssembly builds on macOS\n\nWhen building for WebAssembly on macOS, the Makefile passes `-arch wasm32` and `-mdynamic-no-pic` to em++, which rejects both.\n\nTested both WASM targets on Apple silicon with Emscripten 6.0.9. Both passed bench (2253975).\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7471\n\nNo functional change\n",
+      "subject": "Fix WebAssembly builds on macOS"
+    },
+    {
+      "hash": "1dcf318b855e647aaf19fc88293bf6ae1824923d",
+      "short": "1dcf318b",
+      "author": "Joey <31147609+joeyhlu@users.noreply.github.com>",
+      "date": "2026-12-20T20:56:00Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/1dcf318b855e647aaf19fc88293bf6ae1824923d",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/1dcf318b855e647aaf19fc88293bf6ae1824923d.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/1dcf318b855e647aaf19fc88293bf6ae1824923d.tar.gz"
+        }
+      ],
+      "message": "Use large pages for the temporary copy of the network\n\nAllocate the temporary copy of the network with large pages, so loading it takes far fewer page faults.\nStartup is about 38 ms faster (161 ms -> 123 ms on an i7-11700F).\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7469\n\nNo functional change\n",
+      "subject": "Use large pages for the temporary copy of the network"
+    },
+    {
+      "hash": "d3d9677568395e3c80ff0da7a321576d185a9f58",
+      "short": "d3d96775",
+      "author": "Robert Nurnberg <28635489+robertnurnberg@users.noreply.github.com>",
+      "date": "2026-12-20T20:55:36Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/d3d9677568395e3c80ff0da7a321576d185a9f58",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/d3d9677568395e3c80ff0da7a321576d185a9f58.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/d3d9677568395e3c80ff0da7a321576d185a9f58.tar.gz"
+        }
+      ],
+      "message": "Always search all winning (losing) root moves when root is in TB\n\nIf root is in TB, master searches root moves in groups sharing the same tbRank, which depending on the game history may be based on pure DTZ, see #7388. The recent PR #7389 fixed one side effect of this, by a-posteriori re-ordering visible MultiPV lines based on their shown score (so mates before TB wins, for example).\n\nHowever, the root cause remains in master, and prevents master to find the best DTM move in some positions.\n\nThis PR fixes this issue by redefining the groups of root moves that are searched together: we now search _all_ winning moves together, irrespective of their tbRank (and thus DTZ). Similarly, we search _all_ losing moves together. For drawing moves we do not change master's behaviour: they are still search based on their tbRank group.\n\nThis grouping means that mates will be sorted naturally in the MultiPV case, and Stockfish will always be \"allowed\" to look for the best DTM move. The only thing we need to be careful about is to still play an optimal DTZ move in case we cannot find a mate, so that we do not fail to convert a TB win, for example.\n\nThe patch still behaves correctly in the two positions from #7388:\n\n```\nsetoption name SyzygyPath value /disk1/syzygy/3-4-5-6/WDL:/disk2/syzygy/3-4-5-6/DTZ\nsetoption name MultiPV value 4\nposition startpos moves d2d4 d7d5 c2c4 c7c6 b1c3 e7e6 g1f3 g8f6 c1g5 b8d7 e2e4 d5e4 c3e4 h7h6 e4f6 d7f6 g5e3 d8a5 e3d2 f8b4 f1d3 c6c5 d4c5 e8g8 e1g1 b4d2 f3d2 a5c5 d1e2 f8d8 d2e4 f6e4 d3e4 a8b8 f1d1 c8d7 b2b3 b7b5 a1c1 b5c4 c1c4 d7b5 c4c5 b5e2 d1d8 b8d8 f2f4 f7f5 e4b7 g8f7 g1f2 d8d2 c5a5 g7g5 f2e3 d2b2 g2g3 a7a6 h2h3 e2f1 b7a6 f1h3 a6e2 g5f4 g3f4 h3g4 e2c4 h6h5 a5a7 f7g6 a7a6 h5h4 a6e6 g6g7 e6e7 g7g6 e7a7 h4h3 c4f7 g6h6 f7d5 b2e2 e3d3 e2e1 d3c4 e1e4 d5e4 f5e4 a7a8 h6g7 a8a7 g7g6 f4f5 g4f5 a7a8 e4e3 a8g8 g6f7 g8g1 h3h2 g1h1 e3e2 c4d4 f5h3 d4d3 h3g2 h1h2 e2e1q h2g2 e1f1 g2e2 f7f6 d3d2 f6f5 a2a4 f1a1 e2e3 a1b2 d2d1 b2b1 d1d2 b1b2 d2d1 b2d4 d1e2 f5f4 e3f3 f4e4 f3h3 d4b2 e2f1 b2d2 h3h7 d2d1 f1f2\ngo depth 52\n<snip>\ninfo depth 52 seldepth 65 multipv 1 score mate 25 nodes 169996495 nps 1282585 hashfull 1000 tbhits 26 time 132542 pv d1f3 f2e1 f3f5 h7h2 f5g4 e1f2 g4f3 f2g1 f3d1 g1f2 d1d2 f2g3 d2e1 g3g2 e4f4 h2h3 f4g4 h3h8 e1e4 g2f1 e4f3 f1g1 f3b3 g1f1 b3c4 f1g2 c4a2 g2f1 a2a1 f1f2 a1h8 f2e3 h8e8 e3d4 e8a4 d4c5 g4f4 c5b6 a4b4 b6c7 f4e5 c7d8 b4b5 d8e7 b5b7 e7e8 e5e6 e8d8 b7b8\ninfo depth 52 seldepth 56 multipv 2 score mate 27 nodes 169996495 nps 1282585 hashfull 1000 tbhits 26 time 132542 pv d1d2 f2f1 d2d1 f1f2 d1f3 f2e1 f3f5 h7h2 f5g4 e1f2 g4f3 f2g1 f3d1 g1f2 d1d2 f2g3 d2e1 g3g2 e4f4 h2h6 e1e4 g2f2 f4g4 h6a6 e4d3 a6f6 d3d4 f2e2 d4f6 e2d3 g4f3 d3c4 f6e5 a4a5 e5a5 b3b4 a5b6 c4d5 b6b4 d5e5 b4b5 e5e6 f3f4 e6f6 b5c6 f6e7 f4f5 e7f8 f5f6 f8g8 c6d7 g8f8 d7f7\ninfo depth 52 seldepth 65 multipv 3 score cp 20000 nodes 169996495 nps 1282440 hashfull 1000 tbhits 26 time 132557 pv d1c2 f2e1 c2b3 h7h4 e4e5 e1d2 b3f3 h4b4 e5d5 d2c2 d5c5 b4b5 c5c4 c2b2 f3d1 b5f5 d1d2 b2a3 d2b4 a3a2 b4a4 a2b2 a4b3 b2a1 b3a3 a1b1 a3d3 b1b2 d3f5 b2a2 f5b5 a2a1 c4b3 a1b1 b5f1\ninfo depth 52 seldepth 71 multipv 4 score cp 20000 nodes 169996495 nps 1282295 hashfull 1000 tbhits 26 time 132572 pv d1d4 f2e2 d4d3 e2e1 d3b3 h7h4 e4e5 e1d2 b3f3 h4b4 e5d5 d2c2 d5c5 b4b5 c5c4 c2b2 f3d1 b5f5 d1d2 b2a3 d2b4 a3a2 b4a4 a2b2 a4b3 b2a1 b3a3 a1b1 a3d3 b1b2 d3f5 b2a2 f5b5 a2a1 c4b3 a1b1 b5f1\nbestmove d1f3 ponder f2e1\n```\n\n```\nsetoption name SyzygyPath value /disk1/syzygy/3-4-5-6/WDL:/disk2/syzygy/3-4-\n5-6/DTZ\nsetoption name MultiPV value 4\nposition fen 6k1/8/5r2/6K1/8/8/8/Q7 w - - 80 70 moves a1a8\ngo depth 30\n<snip>\ninfo depth 30 seldepth 23 multipv 1 score mate -11 nodes 765963 nps 1619372 hashfull 66 tbhits 4 time 473 pv g8f7 a8b7 f7e6 b7c6 e6e5 c6f6 e5d5 f6c3 d5e4 g5g4 e4d5 g4f5 d5d6 c3c4 d6d7 f5e5 d7e7 c4c7 e7f8 e5f6 f8g8 c7g7\ninfo depth 30 seldepth 15 multipv 2 score mate -7 nodes 765963 nps 1619372 hashfull 66 tbhits 4 time 473 pv f6f8 a8d5 g8g7 d5d4 g7h7 d4d7 h7h8 g5g6 f8g8 g6h6 g8g6 h6g6 h8g8 d7g7\ninfo depth 30 seldepth 13 multipv 3 score mate -6 nodes 765963 nps 1619372 hashfull 66 tbhits 4 time 473 pv g8g7 a8a1 g7f7 a1f6 f7e8 f6d6 e8f7 d6d7 f7f8 g5g6 f8g8 d7g7\ninfo depth 30 seldepth 5 multipv 4 score mate -2 nodes 765963 nps 1619372 hashfull 66 tbhits 4 time 473 pv g8h7 g5f6 h7h6 a8h8\nbestmove g8f7 ponder a8b7\n```\n\nOn top of that, the patch can find the best DTM move in these two positions for single PV analysis, while master cannot.\n\nPatch:\n```\nsetoption name SyzygyPath value /disk1/syzygy/3-4-5-6/WDL:/disk2/syzygy/3-4-5-6/DTZ\nsetoption name Hash value 8192\nposition startpos moves d2d4 d7d5 c2c4 c7c6 b1c3 e7e6 g1f3 g8f6 c1g5 b8d7 e2e4 d5e4 c3e4 h7h6 e4f6 d7f6 g5e3 d8a5 e3d2 f8b4 f1d3 c6c5 d4c5 e8g8 e1g1 b4d2 f3d2 a5c5 d1e2 f8d8 d2e4 f6e4 d3e4 a8b8 f1d1 c8d7 b2b3 b7b5 a1c1 b5c4 c1c4 d7b5 c4c5 b5e2 d1d8 b8d8 f2f4 f7f5 e4b7 g8f7 g1f2 d8d2 c5a5 g7g5 f2e3 d2b2 g2g3 a7a6 h2h3 e2f1 b7a6 f1h3 a6e2 g5f4 g3f4 h3g4 e2c4 h6h5 a5a7 f7g6 a7a6 h5h4 a6e6 g6g7 e6e7 g7g6 e7a7 h4h3 c4f7 g6h6 f7d5 b2e2 e3d3 e2e1 d3c4 e1e4 d5e4 f5e4 a7a8 h6g7 a8a7 g7g6 f4f5 g4f5 a7a8 e4e3 a8g8 g6f7 g8g1 h3h2 g1h1 e3e2 c4d4 f5h3 d4d3 h3g2 h1h2 e2e1q h2g2 e1f1 g2e2 f7f6 d3d2 f6f5 a2a4 f1a1 e2e3 a1b2 d2d1 b2b1 d1d2 b1b2 d2d1 b2d4 d1e2 f5f4 e3f3 f4e4 f3h3 d4b2 e2f1 b2d2 h3h7 d2d1 f1f2\ngo mate 22\n<snip>\ninfo depth 75 seldepth 46 multipv 1 score mate 22 nodes 516344598 nps 1712824 hashfull 69 tbhits 26 time 301458 pv d1f3 f2e1 f3f5 h7h2 f5g4 e1f2 g4f3 f2g1 f3d1 g1f2 d1d2 f2g3 d2e1 g3g2 e4f4 h2h6 e1e2 g2g1 e2b2 g1f1 f4g3 f1e1 b2c1 e1e2 c1h6 e2d3 g3f4 a4a5 h6d6 d3c4 f4e3 c4b5 e3d4 b3b4 d4d5 b5a4 d5c4 a4a3 d6b4 a3a2 c4c3 a5a6 b4b2\nbestmove d1f3 ponder f2e1\n```\n```\nsetoption name SyzygyPath value /disk1/syzygy/3-4-5-6/WDL:/disk2/syzygy/3-4-5-6/DTZ\nposition fen 6k1/8/5r2/6K1/8/8/8/Q7 w - - 80 70 moves a1a8\ngo depth 30\n<snip>\ninfo depth 30 seldepth 23 multipv 1 score mate -11 nodes 901497 nps 1337532 hashfull 79 tbhits 4 time 674 pv g8f7 a8b7 f7e6 b7c6 e6e5 c6f6 e5d5 f6c3 d5e4 g5g4 e4d5 g4f5 d5d6 c3c4 d6d7 f5e5 d7e7 c4c7 e7f8 e5f6 f8g8 c7g7\nbestmove g8f7 ponder a8b7\n```\n\nIn the former position, master would search until depth `MAX_PLY`, only searching `Qxb3`, which has DTM 55 (mate-in-28).\n\nIn the second position, master reports `mate -7` (as it only searches `Rf8`), which is too short(!):\n```\nsetoption name SyzygyPath value /disk1/syzygy/3-4-5-6/WDL:/disk2/syzygy/3-4-5-6/DTZ\nposition fen 6k1/8/5r2/6K1/8/8/8/Q7 w - - 80 70 moves a1a8\ngo depth 30\n<snip>\ninfo depth 30 seldepth 15 multipv 1 score mate -7 nodes 78113 nps 1394875 hashfull 11 tbhits 4 time 56 pv f6f8 a8d5 g8g7 d5d4 g7h7 d4d7 h7h8 g5g6 f8g8 g6h6 g8g6 h6g6 h8g8 d7g7\nbestmove f6f8 ponder a8d5\n```\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7452\n\nNo functional change\n",
+      "subject": "Always search all winning (losing) root moves when root is in TB"
+    },
+    {
+      "hash": "7e90d708fccaecfbfbb5ecdb770af822ba5f462f",
+      "short": "7e90d708",
+      "author": "Carlos Esparza <ca2010es@gmail.com>",
+      "date": "2026-12-20T20:55:05Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/7e90d708fccaecfbfbb5ecdb770af822ba5f462f",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/7e90d708fccaecfbfbb5ecdb770af822ba5f462f.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/7e90d708fccaecfbfbb5ecdb770af822ba5f462f.tar.gz"
+        }
+      ],
+      "message": "Avoid unnecessary clears of TT and histories\n\nOn master, running `stockfish bench` requires 5 fills of histories and 4 clears of the TT. Especially the pawn history takes long to clear since it is 16MB by now and compilers don't vectorize the writes to atomic i16s.\nThis patch avoids that by\n1. A `dirty=false` flag on `Engine` is set on creation and when calling search_clear(), and search_clear() on clears if dirty is set.\n2. don't clear histories `setoption Threads` is passed the current value of `Threads`, same for TT. This is only done when `dirty == false`, because currently these commands clear histories/TT and maybe someone relies on that.\n3. The constructor for Worker already calls clear(), so the additional clear() in ThreadPool::set() is\n\nAs a result `bench` also runs ~30ms faster.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7104\n\nNo functional change\n",
+      "subject": "Avoid unnecessary clears of TT and histories"
+    },
+    {
       "hash": "a7af0dc93bb5091a3b9096d169a8877c2a49383d",
       "short": "a7af0dc9",
       "author": "Joey <31147609+joeyhlu@users.noreply.github.com>",
