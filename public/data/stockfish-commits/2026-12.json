@@ -2,6 +2,111 @@
   "month": "2026-12",
   "commits": [
     {
+      "hash": "2f24354ca86b97ebfad8914584080d611c80e1c5",
+      "short": "2f24354c",
+      "author": "Joey <31147609+joeyhlu@users.noreply.github.com>",
+      "date": "2026-12-23T10:34:31Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/2f24354ca86b97ebfad8914584080d611c80e1c5",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/2f24354ca86b97ebfad8914584080d611c80e1c5.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/2f24354ca86b97ebfad8914584080d611c80e1c5.tar.gz"
+        }
+      ],
+      "message": "Avoid duplicate accumulator registers on GCC\n\nGCC carries each accumulator register through the update loops twice, as 64-bit lanes and as 16-bit lanes. Storing them as 16-bit lanes removes the extra moves and spills.\n\nBench is about 1-1.5% faster on x86-64-bmi2 and 0.5-1% on avx512icl with GCC 14-16, and 2% on sse41-popcnt with GCC 15 (i7-11700F). Clang output is unchanged.\n\npassed STC:\n LLR: 2.93 (-2.94,2.94) <0.00,2.00>\nTotal: 28960 W: 7364 L: 7086 D: 14510\nPtnml(0-2): 24, 2957, 8240, 3235, 24\nhttps://tests.stockfishchess.org/tests/view/6b2abeeb718fdce2b2196cb8\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7488\n\nNo functional change\n",
+      "subject": "Avoid duplicate accumulator registers on GCC"
+    },
+    {
+      "hash": "2651b74388a5c7cdcb000a34ffc5f3bab7a8af53",
+      "short": "2651b743",
+      "author": "SanityEclipse000 <maksym.nikbakht@gmail.com>",
+      "date": "2026-12-23T09:44:50Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/2651b74388a5c7cdcb000a34ffc5f3bab7a8af53",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/2651b74388a5c7cdcb000a34ffc5f3bab7a8af53.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/2651b74388a5c7cdcb000a34ffc5f3bab7a8af53.tar.gz"
+        }
+      ],
+      "message": "Remove implied ttHit checks\n\nOn a TT miss probe() returns a fixed record (tt.cpp, both miss paths since 1fc0bfe2): no move, and VALUE_NONE for value and eval. So is_valid(ttData.eval), supports_eval_adjustment() and ttData.move are already false on a miss, and checking ttHit in front of them changes nothing. 1fc0bfe2 dropped the same check in front of is_pv, this does it for five more places (four of them came back with the search cleanup).\n\nIn 14.8M misses on bench, bench 16 1 16 and two sets of game positions the rest of the condition was never true (counted with https://github.com/MxTriX77/sf-compass, counters/). Node counts are the same as master on those, plus MultiPV 3 and a 1 MB hash.\n\nFound with the help of Claude Code, measured with https://github.com/MxTriX77/sf-compass, verified by me.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7491\n\nNo functional change\n",
+      "subject": "Remove implied ttHit checks"
+    },
+    {
+      "hash": "1ab525ea87ed15f0deffcd88d71a9081b6706b5f",
+      "short": "1ab525ea",
+      "author": "CoderProandTester <usingforother1@gmail.com>",
+      "date": "2026-12-23T09:43:21Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/1ab525ea87ed15f0deffcd88d71a9081b6706b5f",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/1ab525ea87ed15f0deffcd88d71a9081b6706b5f.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/1ab525ea87ed15f0deffcd88d71a9081b6706b5f.tar.gz"
+        }
+      ],
+      "message": "Simplify SystemWideSharedConstant backend visitation\n\nget_status(), get_error_message(), and get_ptr() each repeat the same std::visit lambda with a check for the std::monostate state. Move this dispatch into a single visit_backend() helper and pass the value and empty-state handlers from each method.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7487\n\nNo functional change\n",
+      "subject": "Simplify SystemWideSharedConstant backend visitation"
+    },
+    {
+      "hash": "f8b11a8442f92e420a39a29ce5786f230ad069e5",
+      "short": "f8b11a84",
+      "author": "Joey <31147609+joeyhlu@users.noreply.github.com>",
+      "date": "2026-12-23T09:42:54Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/f8b11a8442f92e420a39a29ce5786f230ad069e5",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/f8b11a8442f92e420a39a29ce5786f230ad069e5.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/f8b11a8442f92e420a39a29ce5786f230ad069e5.tar.gz"
+        }
+      ],
+      "message": "Load the embedded network straight into shared memory\n\nLoad the embedded network straight into the shared memory, which is identified by the name of the network and the engine version instead of by a hash of the content. A process that finds the network already shared no longer loads it at all.\nStartup is about 57 ms faster (114 ms -> 57 ms on an i7-11700F), and 70 ms -> 14 ms when another process shares the network already.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7482\n\nNo functional change\n",
+      "subject": "Load the embedded network straight into shared memory"
+    },
+    {
+      "hash": "9cc0b3d500e89dc630ca12a1df4908354947fc93",
+      "short": "9cc0b3d5",
+      "author": "JackYBT <42455011+JackYBT@users.noreply.github.com>",
+      "date": "2026-12-23T09:39:51Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/9cc0b3d500e89dc630ca12a1df4908354947fc93",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/9cc0b3d500e89dc630ca12a1df4908354947fc93.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/9cc0b3d500e89dc630ca12a1df4908354947fc93.tar.gz"
+        }
+      ],
+      "message": "Update default net to nn-c4ea7c94357a.nnue\n\nFine-tune of nn-f12a5c2e781c.nnue with the C4 recipe: elastic L2 anchor to the starting weights, a data mix that includes deep Stockfish LTC evaluations, and group sparsity in the feature transformer.\n\nThe net nn-c4ea7c94357a.nnue was produced by the nettest CI run of the fine-tune stage (https://github.com/vondele/nettest/pull/700).\n\nTraining data: the BT4 and BT6 data sets and the 5- and 6-man tablebase files, plus the fishtest LTC binpacks prepared by @xu-shawn ([xushawn/fishtest-ltc-binpacks](https://huggingface.co/datasets/xushawn/fishtest-ltc-binpacks), the six `ltc-2026-10/11-{a,b,c}.v6.binpack` files, converted from [official-stockfish/fishtest_pgns](https://huggingface.co/datasets/official-stockfish/fishtest_pgns)). Thanks to @xu-shawn for the LTC binpacks and to the BT4/BT6 data contributors.\n\nPassed STC:\nLLR: 2.94 (-2.94,2.94) <0.00,2.00>\nTotal: 101312 W: 25547 L: 25155 D: 50610\nPtnml(0-2): 111, 11483, 27059, 11909, 94\nhttps://tests.stockfishchess.org/tests/view/6b277586356dabb25c64bb31\n\nPassed LTC:\nLLR: 2.96 (-2.94,2.94) <0.50,2.50>\nTotal: 81702 W: 20761 L: 20364 D: 40577\nPtnml(0-2): 9, 8333, 23774, 8722, 13\nhttps://tests.stockfishchess.org/tests/view/6b283aa7718fdce2b21969c1\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7464\n\nBench: 2812857\n",
+      "subject": "Update default net to nn-c4ea7c94357a.nnue"
+    },
+    {
       "hash": "358d194869379c360bc59992efd73783fbd203ee",
       "short": "358d1948",
       "author": "FauziAkram <fauzi.dabat@hotmail.com>",
