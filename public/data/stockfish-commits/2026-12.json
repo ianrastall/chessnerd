@@ -2,6 +2,237 @@
   "month": "2026-12",
   "commits": [
     {
+      "hash": "eddeb1efac08b29133ff001c2ac82cb4f9afa60f",
+      "short": "eddeb1ef",
+      "author": "Robert Nurnberg @ elitebook <28635489+robertnurnberg@users.noreply.github.com>",
+      "date": "2026-12-24T12:00:10Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/eddeb1efac08b29133ff001c2ac82cb4f9afa60f",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/eddeb1efac08b29133ff001c2ac82cb4f9afa60f.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/eddeb1efac08b29133ff001c2ac82cb4f9afa60f.tar.gz"
+        }
+      ],
+      "message": "Separate VALUE_INFINITE from decisive\n\nThis PR disentangles +/-VALUE_INFINITE from the various helper functions that\ncheck for decisive scores and mates. With the patch, the function names, and\nwhat they do, actually match. As a potential benefit, in various places in\nsearch it is now made explicit if we also check for an infinite value.\n\nPasses STC non-reg:\nLLR: 2.93 (-2.94,2.94) <-1.75,0.25>\nTotal: 50464 W: 12700 L: 12515 D: 25249\nPtnml(0-2): 39, 5158, 14652, 5345, 38\nhttps://tests.stockfishchess.org/tests/view/6b28faea718fdce2b2196b0d\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7506\n\nNo functional change\n",
+      "subject": "Separate VALUE_INFINITE from decisive"
+    },
+    {
+      "hash": "32bc8461b72f78c857471d6818cd6bc0875ec143",
+      "short": "32bc8461",
+      "author": "SanityEclipse000 <maksym.nikbakht@gmail.com>",
+      "date": "2026-12-24T11:59:43Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/32bc8461b72f78c857471d6818cd6bc0875ec143",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/32bc8461b72f78c857471d6818cd6bc0875ec143.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/32bc8461b72f78c857471d6818cd6bc0875ec143.tar.gz"
+        }
+      ],
+      "message": "Keep the static eval in tablebase TT entries\n\nThe TT write of the tablebase cutoff stores VALUE_NONE as static eval. Since 5297ba0a1 the eval is already computed at that point, so we throw it away and later hits on the entry in search() call evaluate() again.\n\nWith 3-4 man tables that's 3.75% of evaluate() calls on 5 man positions, down to 0.3-1.4% on 8 man (counted with https://github.com/MxTriX77/sf-compass, counters/). Nothing changes without tablebases, so fishtest can't see it.\n\nLocal test with 3-4-5 man tables on both sides and endgames_cdb95105.epd, 5+0.05, 1 thread, stopped early:\nLLR: 1.81 (-2.94,2.94) <-1.75,0.25>\nTotal: 47248 W: 12713 L: 12616 D: 21919\nPtnml(0-2): 13, 4836, 13825, 4941, 9\n\nFound with the help of Claude Code, measured with https://github.com/MxTriX77/sf-compass, verified by me.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7492\n\nNo functional change\n",
+      "subject": "Keep the static eval in tablebase TT entries"
+    },
+    {
+      "hash": "aa2931684e53f1d165726dcdf1a70c9f2a26c351",
+      "short": "aa293168",
+      "author": "dav1312 <63931154+dav1312@users.noreply.github.com>",
+      "date": "2026-12-24T11:23:14Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/aa2931684e53f1d165726dcdf1a70c9f2a26c351",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/aa2931684e53f1d165726dcdf1a70c9f2a26c351.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/aa2931684e53f1d165726dcdf1a70c9f2a26c351.tar.gz"
+        }
+      ],
+      "message": "Bump APK version\n\n- Keep updates alive across screen rotation and the install-permission settings screen.\n- Notify users on first launch if their installed version is outdated.\n- Raise the update size limit to 512 MiB and clean up rejected downloads.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7508\n\nNo functional change\n",
+      "subject": "Bump APK version"
+    },
+    {
+      "hash": "3d0c5c226c15d6eff52c3526767f524dfac6ff73",
+      "short": "3d0c5c22",
+      "author": "Joost VandeVondele <Joost.VandeVondele@gmail.com>",
+      "date": "2026-12-23T23:02:13Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/3d0c5c226c15d6eff52c3526767f524dfac6ff73",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/3d0c5c226c15d6eff52c3526767f524dfac6ff73.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/3d0c5c226c15d6eff52c3526767f524dfac6ff73.tar.gz"
+        }
+      ],
+      "message": "Update action-gh-release to v3.1.0\n\nUse the Node 24 runtime across all release workflows.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7503\n\nNo functional change\n",
+      "subject": "Update action-gh-release to v3.1.0"
+    },
+    {
+      "hash": "8943f3b59cc82fd37b59fc8815ba5080f553133f",
+      "short": "8943f3b5",
+      "author": "Joost VandeVondele <Joost.VandeVondele@gmail.com>",
+      "date": "2026-12-23T23:01:46Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/8943f3b59cc82fd37b59fc8815ba5080f553133f",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/8943f3b59cc82fd37b59fc8815ba5080f553133f.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/8943f3b59cc82fd37b59fc8815ba5080f553133f.tar.gz"
+        }
+      ],
+      "message": "Gate APK signing on release validation\n\nRequire OfficialReleaseDraft before building and signing the official APK.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7502\n\nNo functional change\n",
+      "subject": "Gate APK signing on release validation"
+    },
+    {
+      "hash": "93ac7fd5f9be29d7efc0e85cb6f6a2933e994954",
+      "short": "93ac7fd5",
+      "author": "Arief Fitranto <29248258+YourWisemaker@users.noreply.github.com>",
+      "date": "2026-12-23T23:01:24Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/93ac7fd5f9be29d7efc0e85cb6f6a2933e994954",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/93ac7fd5f9be29d7efc0e85cb6f6a2933e994954.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/93ac7fd5f9be29d7efc0e85cb6f6a2933e994954.tar.gz"
+        }
+      ],
+      "message": "Preserve consecutive spaces in UCI option values\n\nThe value was rebuilt from tokens joined by one space, which broke `EvalFile`, `SyzygyPath` and `Debug Log File` paths with consecutive spaces. Read the rest of the line instead and trim both ends.\n\n`setoption name SyzygyPath value chess  nets/syzygy` (two spaces):\n\nBefore: `Found 0 WDL and 0 DTZ tablebase files (up to 0-man).`\nAfter: `Found 35 WDL and 35 DTZ tablebase files (up to 4-man).`\n\nThe added test fails on master. Details and screenshot in #7500.\n\nFound with the help of Claude Code.\n\nfixes #7500\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7501\n\nNo functional change\n",
+      "subject": "Preserve consecutive spaces in UCI option values"
+    },
+    {
+      "hash": "c55c7477028e322a879889437196770ccd0d8ccf",
+      "short": "c55c7477",
+      "author": "Arief Fitranto <29248258+YourWisemaker@users.noreply.github.com>",
+      "date": "2026-12-23T23:01:01Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/c55c7477028e322a879889437196770ccd0d8ccf",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/c55c7477028e322a879889437196770ccd0d8ccf.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/c55c7477028e322a879889437196770ccd0d8ccf.tar.gz"
+        }
+      ],
+      "message": "Support paths with spaces in export_net\n\nOnly the first word of the path was used, so `export_net my net.nnue` wrote the network to a file named `my`, overwriting it if it existed.\n\nBefore: `Network saved successfully to my`\nAfter: `Network saved successfully to my net.nnue`\n\nTrailing whitespace is trimmed because command line use appends a space and CRLF input leaves a `\\r`. The added test fails on master. Details and screenshot in #7498.\n\nFound with the help of Claude Code.\n\nfixes #7498\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7499\n\nNo functional change\n",
+      "subject": "Support paths with spaces in export_net"
+    },
+    {
+      "hash": "1a257238447ce58a9c4355fc7294a269678cc9ec",
+      "short": "1a257238",
+      "author": "Arief Fitranto <29248258+YourWisemaker@users.noreply.github.com>",
+      "date": "2026-12-23T23:00:33Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/1a257238447ce58a9c4355fc7294a269678cc9ec",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/1a257238447ce58a9c4355fc7294a269678cc9ec.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/1a257238447ce58a9c4355fc7294a269678cc9ec.tar.gz"
+        }
+      ],
+      "message": "Check the node limit from the start of each search\n\n`callsCnt` was not reset between searches, so a countdown left over from the previous search delayed the first check and `go nodes N` could overshoot. Reset it when a search starts.\n\n`go nodes N` after a `go movetime 50`, median of 9 runs:\n\n| Threads | N | before | after |\n|--:|--:|--:|--:|\n| 1 | 1 | 751 | 1 |\n| 8 | 1 | 3740 | 6 |\n| 8 | 1000 | 3680 | 1015 |\n\nThe added test fails on master (300 nodes for `go nodes 1`). Details and screenshot in #7496.\n\nFound and measured with the help of Claude Code.\n\nfixes #7496\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7497\n\nNo functional change\n",
+      "subject": "Check the node limit from the start of each search"
+    },
+    {
+      "hash": "2e257a71883ec9357254bf945ce17a076ae23d29",
+      "short": "2e257a71",
+      "author": "dav1312 <63931154+dav1312@users.noreply.github.com>",
+      "date": "2026-12-23T21:19:42Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/2e257a71883ec9357254bf945ce17a076ae23d29",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/2e257a71883ec9357254bf945ce17a076ae23d29.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/2e257a71883ec9357254bf945ce17a076ae23d29.tar.gz"
+        }
+      ],
+      "message": "Bump APK version\n\n- Add built-in updates.\n- Fix path traversal and harden engine discovery.\n- Show the installed version name and polish labels/buttons.\n- Refactor shared helpers and remove dead migration code.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7495\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7495\n\nNo functional change\n",
+      "subject": "Bump APK version"
+    },
+    {
+      "hash": "a41917b9d4936b8a10b9b78d7b835b662fd762da",
+      "short": "a41917b9",
+      "author": "Joost VandeVondele <Joost.VandeVondele@gmail.com>",
+      "date": "2026-12-23T17:14:21Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/a41917b9d4936b8a10b9b78d7b835b662fd762da",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/a41917b9d4936b8a10b9b78d7b835b662fd762da.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/a41917b9d4936b8a10b9b78d7b835b662fd762da.tar.gz"
+        }
+      ],
+      "message": "Use GCC 16 in CI / NDK 30 (Clang 21)\n\nGCC 16 shows slightly better performance.\nAlso use NDK 30 (clang 21).\nIntegrate codeql in the testing matrix\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7493\n\nNo functional change\n",
+      "subject": "Use GCC 16 in CI / NDK 30 (Clang 21)"
+    },
+    {
+      "hash": "2c1bfa0199173275dbe3038819dc0fa609887667",
+      "short": "2c1bfa01",
+      "author": "Rodrigo Siboldi <206903876+rodrigosiboldi@users.noreply.github.com>",
+      "date": "2026-12-23T17:12:59Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/2c1bfa0199173275dbe3038819dc0fa609887667",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/2c1bfa0199173275dbe3038819dc0fa609887667.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/2c1bfa0199173275dbe3038819dc0fa609887667.tar.gz"
+        }
+      ],
+      "message": "Fix overflow in check_time() with very large node limits\n\nWith a node limit above 2^41, `nodes / 1024` may not fit in an int, and `callsCnt` can end up negative. Then the main thread checks the clock and adds up the node counters of all threads at every node. It plays the same, it is just slower.\n\nFor example, `go nodes 3000000000000` is affected and `go nodes 2000000000000` is not. It is a rare case: a program sending a huge number to say \"no limit\".\n\nNow the minimum is taken first, in 64 bits.\n\nCost of the bug on a Ryzen 7 260, same search (`go depth 22`) with both limits, 40 pairs each: about 0.8% more CPU per node with 1 thread (95% CI 0.2 to 1.4) and about 4% with 5 threads (95% CI 0.7 to 7.4).\n\nFound and measured with the help of Claude Code.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7494\n\nNo functional change\n",
+      "subject": "Fix overflow in check_time() with very large node limits"
+    },
+    {
       "hash": "2f24354ca86b97ebfad8914584080d611c80e1c5",
       "short": "2f24354c",
       "author": "Joey <31147609+joeyhlu@users.noreply.github.com>",
