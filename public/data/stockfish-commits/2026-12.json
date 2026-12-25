@@ -2,6 +2,90 @@
   "month": "2026-12",
   "commits": [
     {
+      "hash": "081a29c11188417690398143f650d58d10aa2cf4",
+      "short": "081a29c1",
+      "author": "Joey <31147609+joeyhlu@users.noreply.github.com>",
+      "date": "2026-12-25T07:38:54Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/081a29c11188417690398143f650d58d10aa2cf4",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/081a29c11188417690398143f650d58d10aa2cf4.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/081a29c11188417690398143f650d58d10aa2cf4.tar.gz"
+        }
+      ],
+      "message": "Prefetch more of the weight rows for accumulator updates\n\nAsks for each weight row of an accumulator update as soon as its index is known: the piece-square rows, which were never prefetched, and the first 256 bytes of every row instead of 64.\nBench takes about 1.4% fewer cycles with bmi2 and 1.7% with avx512icl on an i7-11700F.\n\npassed STC:\nLLR: 2.93 (-2.94,2.94) <0.00,2.00>\nTotal: 22560 W: 5775 L: 5505 D: 11280\nPtnml(0-2): 14, 2296, 6409, 2528, 33\nhttps://tests.stockfishchess.org/tests/view/6b2cbd89718fdce2b2196e30\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7516\n\nNo functional change\n",
+      "subject": "Prefetch more of the weight rows for accumulator updates"
+    },
+    {
+      "hash": "ab8e6a6d7cd4158b9089cdb1f5943423f1844b89",
+      "short": "ab8e6a6d",
+      "author": "xu-shawn <50402888+xu-shawn@users.noreply.github.com>",
+      "date": "2026-12-25T07:37:31Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/ab8e6a6d7cd4158b9089cdb1f5943423f1844b89",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/ab8e6a6d7cd4158b9089cdb1f5943423f1844b89.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/ab8e6a6d7cd4158b9089cdb1f5943423f1844b89.tar.gz"
+        }
+      ],
+      "message": "Update default net to nn-36f9fbc7c134.nnue\n\nApply piece count filtering on search-tree data.\n\nPassed STC:\nLLR: 2.93 (-2.94,2.94) <0.00,2.00>\nTotal: 62208 W: 15754 L: 15413 D: 31041\nPtnml(0-2): 90, 7099, 16386, 7438, 91\nhttps://tests.stockfishchess.org/tests/view/6b29a23b718fdce2b2196bdb\n\nPassed LTC:\nLLR: 2.94 (-2.94,2.94) <0.50,2.50>\nTotal: 62646 W: 16117 L: 15759 D: 30770\nPtnml(0-2): 16, 6339, 18247, 6713, 8\nhttps://tests.stockfishchess.org/tests/view/6b2b98e0718fdce2b2196d62\n\nnettest: https://github.com/vondele/nettest/pull/719\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7515\n\nBench: 2753196\n",
+      "subject": "Update default net to nn-36f9fbc7c134.nnue"
+    },
+    {
+      "hash": "22d7642724ba2af72fa7ea709500d24f96d409e4",
+      "short": "22d76427",
+      "author": "SanityEclipse000 <maksym.nikbakht@gmail.com>",
+      "date": "2026-12-25T07:37:05Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/22d7642724ba2af72fa7ea709500d24f96d409e4",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/22d7642724ba2af72fa7ea709500d24f96d409e4.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/22d7642724ba2af72fa7ea709500d24f96d409e4.tar.gz"
+        }
+      ],
+      "message": "Use the accumulator lane type in SIMDTiling\n\nSIMDTiling works out the registers per tile from WeightType, but a tile holds the accumulator's i16 lanes. Both were i16 until SFNNv18 made the weights i8.\n\nAt L1 = 1024 nothing changes, the binaries of five x86-64 targets are identical. At L1 = 512 or 1536 an AVX-512 build would get 8 or 12 registers per tile instead of 16.\n\nFound with the help of Claude Code, measured with https://github.com/MxTriX77/sf-compass, verified by me.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7513\n\nNo functional change\n",
+      "subject": "Use the accumulator lane type in SIMDTiling"
+    },
+    {
+      "hash": "0e2171f1334d49ac7030c487fe965bf304ea2374",
+      "short": "0e2171f1",
+      "author": "Joost VandeVondele <Joost.VandeVondele@gmail.com>",
+      "date": "2026-12-25T07:36:39Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/0e2171f1334d49ac7030c487fe965bf304ea2374",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/0e2171f1334d49ac7030c487fe965bf304ea2374.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/0e2171f1334d49ac7030c487fe965bf304ea2374.tar.gz"
+        }
+      ],
+      "message": "Update setup-sde action to v7.0, SDE to 10.13.1\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7507\n\nNo functional change\n",
+      "subject": "Update setup-sde action to v7.0, SDE to 10.13.1"
+    },
+    {
       "hash": "eddeb1efac08b29133ff001c2ac82cb4f9afa60f",
       "short": "eddeb1ef",
       "author": "Robert Nurnberg @ elitebook <28635489+robertnurnberg@users.noreply.github.com>",
