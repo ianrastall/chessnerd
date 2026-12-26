@@ -2,6 +2,48 @@
   "month": "2026-12",
   "commits": [
     {
+      "hash": "2ff5946d54275183b5b32224ff5ecad22d325ebd",
+      "short": "2ff5946d",
+      "author": "SanityEclipse000 <maksym.nikbakht@gmail.com>",
+      "date": "2026-12-26T09:04:15Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/2ff5946d54275183b5b32224ff5ecad22d325ebd",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/2ff5946d54275183b5b32224ff5ecad22d325ebd.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/2ff5946d54275183b5b32224ff5ecad22d325ebd.tar.gz"
+        }
+      ],
+      "message": "Rebuild the universal binary when sources or the net change\n\nThe universal build doesn't depend on the source files, so after a git pull \"make build ARCH=x86-64-universal\" says \"Nothing to be done\" and keeps the old binary. If the pull changed the Makefile and the default net, the new binary names the new net but still has the old one inside.\n\nNow the slices depend on SRCS and HEADERS and the net on evaluate.h. Any source edit rebuilds all slices. A clean build gives the same binary as before.\n\nFound with the help of Claude Code, verified by me.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7512\n\nNo functional change\n",
+      "subject": "Rebuild the universal binary when sources or the net change"
+    },
+    {
+      "hash": "7974e961f64e709828d9ffa175867f92e6f9ac21",
+      "short": "7974e961",
+      "author": "SanityEclipse000 <maksym.nikbakht@gmail.com>",
+      "date": "2026-12-26T09:03:43Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/7974e961f64e709828d9ffa175867f92e6f9ac21",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/7974e961f64e709828d9ffa175867f92e6f9ac21.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/7974e961f64e709828d9ffa175867f92e6f9ac21.tar.gz"
+        }
+      ],
+      "message": "Check movetime after every iteration\n\n\"go movetime\" can run over when the root is in the tablebases. Extending the PV there takes time but no nodes, and check_time() only looks at the clock every 512 search() calls. 0f9ae0d11 fixed this for the clock, this does the same for movetime.\n\nOnly matters for short limits. With 50 ms per move and the tables not in RAM yet, 88 of 2809 moves took over 100 ms, now 26. The added test needs no tables.\n\nFound with the help of Claude Code, measured with https://github.com/MxTriX77/sf-compass, verified by me.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7511\n\nNo functional change\n",
+      "subject": "Check movetime after every iteration"
+    },
+    {
       "hash": "081a29c11188417690398143f650d58d10aa2cf4",
       "short": "081a29c1",
       "author": "Joey <31147609+joeyhlu@users.noreply.github.com>",
