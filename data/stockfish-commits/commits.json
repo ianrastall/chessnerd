@@ -1,5 +1,110 @@
 [
   {
+    "hash": "bdd7e18ed883af61cb429931b0ee4e4a908ec05c",
+    "short": "bdd7e18e",
+    "author": "pikammmmm <124257101+pikammmmm@users.noreply.github.com>",
+    "date": "2026-12-27T11:26:19Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/bdd7e18ed883af61cb429931b0ee4e4a908ec05c",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/bdd7e18ed883af61cb429931b0ee4e4a908ec05c.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/bdd7e18ed883af61cb429931b0ee4e4a908ec05c.tar.gz"
+      }
+    ],
+    "message": "Exit on an invalid NumaPolicy value\n\nAn invalid `NumaPolicy` said \"keeping previous config\", but the bad value was still used the next time `Threads` changed. Now it's a critical error, like an invalid FEN.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7519\n\nNo functional change\n",
+    "subject": "Exit on an invalid NumaPolicy value"
+  },
+  {
+    "hash": "3c56285fa6ff794f0e30227620aa062e66432a4e",
+    "short": "3c56285f",
+    "author": "Viren6 <94880762+Viren6@users.noreply.github.com>",
+    "date": "2026-12-27T11:25:05Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/3c56285fa6ff794f0e30227620aa062e66432a4e",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/3c56285fa6ff794f0e30227620aa062e66432a4e.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/3c56285fa6ff794f0e30227620aa062e66432a4e.tar.gz"
+      }
+    ],
+    "message": "Use one function for all accumulator updates\n\nThis patch comes from an LLM recursive improvement loop (https://github.com/official-rsi/rsi-chess).\n\nThe changed features write the addresses of their weight rows into one list, and one function applies them for every kind of accumulator update. On x86 the weights are stored with an offset of 128, so two rows can be added at once whatever their signs. With AVX2, fewer lines of each row are prefetched, and then its next tile during the update.\n\nSpeedup on 17 Zen 1 to Zen 3 machines: +3.6 % +- 0.9 (GCC 15), +4.8 % +- 0.8 (GCC 13). A Ryzen 7 8745H with avx512icl lost 2.6 % +- 1.4.\n\nAMD Zen5 x86-64-avx512icl (Torom):\n\nsf_base =    2464345 +/-    1567 (95%)\nsf_test =    2503209 +/-    1693 (95%)\ndiff    =      38864 +/-    2230 (95%)\nspeedup =   1.57705% +/-  0.091% (95%)\n\nspeedtest 1 16 8 | x86-64-avx512icl | g++ 14.2.0 | large pages: yes (dvn-bot):\n\nbase    288d1d9f    40    1305242    \u00b11103\ntest    d1c21cd8    40    1337795    \u00b1837\nDiff: +32553 \u00b11384 nps\nSpeedup: +2.494% \u00b10.106%\n\nWidening rows in pairs is an idea of ayushthepiro11-design, extended by mstembera.\n\nPassed STC:\nLLR: 2.99 (-2.94,2.94) <0.00,2.00>\nTotal: 32864 W: 8433 L: 8143 D: 16288\nPtnml(0-2): 37, 3367, 9332, 3661, 35\nhttps://tests.stockfishchess.org/tests/view/6b3060319c2511510e77d0fc\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7525\n\nNo functional change\n\nCo-authored-by: Disservin <45608332+disservin@users.noreply.github.com>\n",
+    "subject": "Use one function for all accumulator updates"
+  },
+  {
+    "hash": "288d1d9fddece1bad83f05e7415bd9010a7ba8bb",
+    "short": "288d1d9f",
+    "author": "consciousdcom <dexter@conscious.com>",
+    "date": "2026-12-26T18:52:31Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/288d1d9fddece1bad83f05e7415bd9010a7ba8bb",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/288d1d9fddece1bad83f05e7415bd9010a7ba8bb.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/288d1d9fddece1bad83f05e7415bd9010a7ba8bb.tar.gz"
+      }
+    ],
+    "message": "Initialize iterValue directly and remove bestPreviousScore\n\nbestPreviousScore was only used to fill iterValue at the start of the next search. Fill the array when the best thread is selected and reset it to zero in SearchManager::clear(). This removes the VALUE_INFINITE check at the start of iterative deepening.\n\nBoth builds passed all 108 tests. With nodestime enabled, all 695 recorded time-management calculations matched master.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7523\n\nNo functional change\n",
+    "subject": "Initialize iterValue directly and remove bestPreviousScore"
+  },
+  {
+    "hash": "58f7c3bdc9fe0d2103c6b755dd3bbcc8df1f9ef9",
+    "short": "58f7c3bd",
+    "author": "Joost VandeVondele <Joost.VandeVondele@gmail.com>",
+    "date": "2026-12-26T18:52:09Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/58f7c3bdc9fe0d2103c6b755dd3bbcc8df1f9ef9",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/58f7c3bdc9fe0d2103c6b755dd3bbcc8df1f9ef9.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/58f7c3bdc9fe0d2103c6b755dd3bbcc8df1f9ef9.tar.gz"
+      }
+    ],
+    "message": "Integrate pyshbench\n\nIntegrate a script to benchmark two engine binaries against each other.\n\nCare is taken to use affinity, benchmark in pairs with adequate statistics. By default testing continues until a certain confidence interval is achieved. Default testing is based on 'bench' but 'speedtest' is also possible.\n\nUsage: pyshbench.py [--speedtest] [--threads N|all] [--ci-target PCT]\n                    [--max-runs N|inf] [--max-time SEC|inf] base test\n\nAdapted from https://github.com/hazzl/pyshbench\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7521\n\nNo functional change\n\nCo-authored-by: Felix Braun <hazzl@falix.de>\n",
+    "subject": "Integrate pyshbench"
+  },
+  {
+    "hash": "2ae8ef041585af9a86e82a1ac39ac3638b8a7ad1",
+    "short": "2ae8ef04",
+    "author": "SigmaGod123 <jiqingma28@gmail.com>",
+    "date": "2026-12-26T18:51:40Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/2ae8ef041585af9a86e82a1ac39ac3638b8a7ad1",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/2ae8ef041585af9a86e82a1ac39ac3638b8a7ad1.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/2ae8ef041585af9a86e82a1ac39ac3638b8a7ad1.tar.gz"
+      }
+    ],
+    "message": "Base PVMoves on ValueList\n\nRefactor PVMoves to reuse ValueList, eliminating duplicated container logic\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7520\n\nNo functional change\n",
+    "subject": "Base PVMoves on ValueList"
+  },
+  {
     "hash": "2ff5946d54275183b5b32224ff5ecad22d325ebd",
     "short": "2ff5946d",
     "author": "SanityEclipse000 <maksym.nikbakht@gmail.com>",
