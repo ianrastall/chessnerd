@@ -2,6 +2,69 @@
   "month": "2026-12",
   "commits": [
     {
+      "hash": "2d917461dfcfd24d128fab9c13b36e981d1b1cd7",
+      "short": "2d917461",
+      "author": "Fabian Fichter <ianfab@users.noreply.github.com>",
+      "date": "2026-12-28T12:47:45Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/2d917461dfcfd24d128fab9c13b36e981d1b1cd7",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/2d917461dfcfd24d128fab9c13b36e981d1b1cd7.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/2d917461dfcfd24d128fab9c13b36e981d1b1cd7.tar.gz"
+        }
+      ],
+      "message": "Share the single NUMA node fallback between Linux and Windows\n\nIf no processor is found, the NUMA config stays empty and the engine crashes at startup. Linux already falls back to a single node if sysfs is not readable, so use the same fallback for all cases.\n\nThis fixes crashes\n\n* on Windows if GetNumaProcessorNodeEx fails, e.g. with wine 9.0 (see #6811)\n* on Linux if sysfs is readable but contains no allowed processor\n\nTested on Linux and with wine 9.0, not on native Windows.\n\nI am aware that the corresponding issue has been closed as a wine bug. I think this can be reconsidered because it does not add complexity, it simply applies the existing fallback more generically (and removes a few lines), so I do not see a clear downside. I encountered this in Fairy-Stockfish, so I already had to look a bit at it anyway. If you do not see much value in this niche scenario, feel free to close.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7531\n\nNo functional change\n",
+      "subject": "Share the single NUMA node fallback between Linux and Windows"
+    },
+    {
+      "hash": "d0c57b667fe0e801510edde37f9cf53194359edb",
+      "short": "d0c57b66",
+      "author": "Viren6 <94880762+Viren6@users.noreply.github.com>",
+      "date": "2026-12-28T12:41:23Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/d0c57b667fe0e801510edde37f9cf53194359edb",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/d0c57b667fe0e801510edde37f9cf53194359edb.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/d0c57b667fe0e801510edde37f9cf53194359edb.tar.gz"
+        }
+      ],
+      "message": "Reorder threat and pawn pair weights to speed up accumulator updates\n\nThis patch comes from an LLM recursive improvement loop (https://github.com/official-rsi/rsi-chess).\n\nThe weights of a threat or pawn pair as White and Black see it, and the same two for the mirror image, now lie next to each other in memory. An update lists the changed rows once, for the side that moved. The other side's rows follow by flipping one or two bits of the address, and mostly lie right behind those just read. The network file stays the same, its rows are put in order while it is loaded.\n\nThe name of the shared network now also depends on the order of the weights, so that two different builds at the same path cannot use each other's copy.\n\nSpeedup on Zen 3 with x86-64-avx2, measured by Disservin: 1.9 % with GCC 13.3, 1.4 % with Clang 23.1.\n\nPassed STC:\nLLR: 2.94 (-2.94,2.94) <0.00,2.00>\nTotal: 18304 W: 4667 L: 4404 D: 9233\nPtnml(0-2): 11, 1818, 5238, 2067, 18\nhttps://tests.stockfishchess.org/tests/view/6b31a03a9c2511510e77d48e\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7534\n\nNo functional change\n\nCo-authored-by: Viren6 <94880762+viren6@users.noreply.github.com>\nCo-authored-by: Disservin <45608332+disservin@users.noreply.github.com>\n",
+      "subject": "Reorder threat and pawn pair weights to speed up accumulator updates"
+    },
+    {
+      "hash": "ad93a86ea07184a930e093b95b4a04aff40357b1",
+      "short": "ad93a86e",
+      "author": "Viren6 <94880762+Viren6@users.noreply.github.com>",
+      "date": "2026-12-27T12:40:49Z",
+      "github_url": "https://github.com/official-stockfish/Stockfish/commit/ad93a86ea07184a930e093b95b4a04aff40357b1",
+      "source_code": [
+        {
+          "label": "ZIP",
+          "type": "zip",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/ad93a86ea07184a930e093b95b4a04aff40357b1.zip"
+        },
+        {
+          "label": "TAR.GZ",
+          "type": "tar.gz",
+          "url": "https://github.com/official-stockfish/Stockfish/archive/ad93a86ea07184a930e093b95b4a04aff40357b1.tar.gz"
+        }
+      ],
+      "message": "Avoid unneeded work when making and searching moves\n\nThis patch comes from an LLM recursive improvement loop (https://github.com/official-rsi/rsi-chess).\n\nCompute blockers, pinners and checking squares only at the first call of generate() or legal(), since most positions return before they look at a move. Test the common case of gives_check() inline. Before a transposition table cutoff, derive the key after most hash moves with prefetch_key() instead of making the move. Store position keys with the accumulators in place of the computed flags, so that an accumulator still on the stack is reused when the same position is entered again.\n\nSpeedup on 14 x86-64 servers with GCC 13: 0.7 \u00b1 0.3 % on average.\n\nPassed STC:\nLLR: 2.95 (-2.94,2.94) <0.00,2.00>\nTotal: 61888 W: 15759 L: 15437 D: 30692\nPtnml(0-2): 45, 6354, 17842, 6640, 63\nhttps://tests.stockfishchess.org/tests/view/6b311cb29c2511510e77d331\n\nNo functional change\n\nCo-authored-by: Disservin <45608332+Disservin@users.noreply.github.com>\n",
+      "subject": "Avoid unneeded work when making and searching moves"
+    },
+    {
       "hash": "bdd7e18ed883af61cb429931b0ee4e4a908ec05c",
       "short": "bdd7e18e",
       "author": "pikammmmm <124257101+pikammmmm@users.noreply.github.com>",
