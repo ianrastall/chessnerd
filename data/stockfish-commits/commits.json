@@ -1,5 +1,194 @@
 [
   {
+    "hash": "8af363cdd7d1376b8fb81211508ac7df50934bd3",
+    "short": "8af363cd",
+    "author": "Viren6 <94880762+Viren6@users.noreply.github.com>",
+    "date": "2026-12-29T16:14:59Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/8af363cdd7d1376b8fb81211508ac7df50934bd3",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/8af363cdd7d1376b8fb81211508ac7df50934bd3.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/8af363cdd7d1376b8fb81211508ac7df50934bd3.tar.gz"
+      }
+    ],
+    "message": "Shrink StateInfo and skip history updates with a zero bonus\n\nThis patch comes from an LLM recursive improvement loop (https://github.com/official-rsi/rsi-chess).\n\nStateInfo shrinks from five cache lines to four. It no longer stores a packed copy of the board at every move. When the keys of two positions match, the reversible moves in between are taken back on a copy of the board and the pieces are compared, so repetition detection stays exact.\n\nWhen the bonus for the prior quiet move is zero, the histories it would not change are no longer written, so their cache lines stay valid in the other threads.\n\nSpeedup on 16 GitHub servers (x86 and ARM, GCC 13.3): 0.7 % +- 0.3 %.\n\nPassed STC:\nLLR: 2.93 (-2.94,2.94) <0.00,2.00>\nTotal: 58976 W: 15025 L: 14712 D: 29239\nPtnml(0-2): 56, 5893, 17277, 6206, 56\nhttps://tests.stockfishchess.org/tests/view/6b3268779c2511510e77d577\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7545\n\nNo functional change\n\nCo-authored-by: Disservin <45608332+disservin@users.noreply.github.com>\n",
+    "subject": "Shrink StateInfo and skip history updates with a zero bonus"
+  },
+  {
+    "hash": "6dea98a54359fc07838955c3fd073976ba8c11ce",
+    "short": "6dea98a5",
+    "author": "SanityEclipse000 <maksym.nikbakht@gmail.com>",
+    "date": "2026-12-29T16:14:34Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/6dea98a54359fc07838955c3fd073976ba8c11ce",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/6dea98a54359fc07838955c3fd073976ba8c11ce.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/6dea98a54359fc07838955c3fd073976ba8c11ce.tar.gz"
+      }
+    ],
+    "message": "pyshbench: use the Student t quantile for the 95% CI\n\nThe CI uses the Gaussian quantile, but the spread is estimated from only a few run pairs. With 3 pairs, where the CI target can already stop the benchmark, such an interval covers about 81% instead of 95%.\n\nNow the standard error is widened by the ratio of the Student t and Gaussian quantiles, so the stop rule, the printed intervals and the P(test faster) lines all get it. The CI target also waits for 10 pairs instead of 3, because stopping at the first narrow interval favors the runs where the spread looks too small.\n\nI ran 50 default benchmarks of one binary against itself on a quiet PC (pyshbench.py ./stockfish ./stockfish) and counted the final intervals that exclude 0:\n\nmaster: 6 of 50, the biggest is -0.22% [-0.36% .. -0.07%] after 6 runs\npatch:  3 of 50, the biggest is +0.10% [+0.01% .. +0.20%] after 20 runs\n\n50 is a small sample, but it goes the way the textbook says. A simulation of the stop rule with two identical engines gives about 16% for master and 3 to 5% for the patch.\n\nThe cost is time, at least 20 runs instead of 6, here about 70 s per benchmark instead of 27 s. If a one-line change is preferred, MIN_CI_PAIRS = 10 alone gets to 5 to 7% in the same simulation.\n\nFound with the help of Claude Code, verified by me.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7544\n\nNo functional change\n",
+    "subject": "pyshbench: use the Student t quantile for the 95% CI"
+  },
+  {
+    "hash": "86f43cfd031806920d8c6281840ebefbe3a48b7d",
+    "short": "86f43cfd",
+    "author": "SanityEclipse000 <maksym.nikbakht@gmail.com>",
+    "date": "2026-12-29T16:14:09Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/86f43cfd031806920d8c6281840ebefbe3a48b7d",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/86f43cfd031806920d8c6281840ebefbe3a48b7d.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/86f43cfd031806920d8c6281840ebefbe3a48b7d.tar.gz"
+      }
+    ],
+    "message": "pyshbench: fix cache struct and CPU name on Windows\n\nIn CACHE_DESCRIPTOR the Type field comes last, after Size. The script had it as the second byte, so it was reading the associativity instead (type 8 for the L2 and 16 for the L3 on my PC, both are 0 = unified with the fix). Only an L2 or L3 with associativity 1 would have been skipped, so the core sets don't change here.\n\nThe \"CPU:\" line always said \"unknown\" on Windows. Now it takes the name from the registry.\n\nTested on Windows 11 with Python 3.14.\n\nFound with the help of Claude Code, verified by me.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7543\n\nNo functional change\n",
+    "subject": "pyshbench: fix cache struct and CPU name on Windows"
+  },
+  {
+    "hash": "2d204f963a8a0d959c8fb1562c5a111ca4858e16",
+    "short": "2d204f96",
+    "author": "Snehank Labade <121185961+xSnehank@users.noreply.github.com>",
+    "date": "2026-12-29T16:13:39Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/2d204f963a8a0d959c8fb1562c5a111ca4858e16",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/2d204f963a8a0d959c8fb1562c5a111ca4858e16.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/2d204f963a8a0d959c8fb1562c5a111ca4858e16.tar.gz"
+      }
+    ],
+    "message": "Build non-PIE executables on x86-64 Linux\n\nMost Linux toolchains build position independent executables by default, so accesses to static tables (magics, attacks, threat and psq index tables, ...) need an extra lea and a register for the table address. macOS builds already avoid this with -mdynamic-no-pic. Do the same on x86-64 Linux with -fno-pie / -no-pie, which lets the tables be indexed directly. This includes the universal binary.\n\nAndroid (requires PIE), Windows and other architectures are unchanged. The trade-off is that the address of the main executable is no longer randomized.\n\nPassed STC:\nLLR: 2.95 (-2.94,2.94) <0.00,2.00>\nTotal: 196128 W: 49312 L: 48814 D: 98002\nPtnml(0-2): 166, 20073, 57083, 20581, 161\nhttps://tests.stockfishchess.org/tests/view/6b2a21d0718fdce2b2196c33\n\nSpeedup of profile-builds on current master (2d917461), scripts/pyshbench.py with bench, gcc 13.3.0, 4 core Intel Xeon VM @ 2.30GHz (95% CI):\n\nx86-64-bmi2:      +0.39% [+0.18%, +0.60%], 167 runs\nx86-64-avx512icl: +0.44% [-0.03%, +0.91%], 181 runs\n\nEarlier measurements of the tested commit, on master 358d1948, on a 4 core Xeon (Cascade Lake class VM), one process per core, averaged over all runs and independent builds (each run about +-0.4%):\n\ngcc 13:   bmi2 +0.89%, avx2 +0.77%, vnni512 +0.54%\ngcc 14:   bmi2 +0.61%\ngcc 15:   vnni512 +1.33%, x86-64-universal (runs vnni512) +0.94%\nclang 18: bmi2 +0.50%, avx2 +0.65%, vnni512 +1.18%\n\nInstructions per node in the gcc 15 universal binary (Intel SDE, bench), also on master 358d1948:\nbmi2 -1.04%, avxvnni -0.54%, avx512icl -1.67%\n\nscripts/check_universal.sh passed for all emulated CPUs on that version.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7541\n\nNo functional change\n",
+    "subject": "Build non-PIE executables on x86-64 Linux"
+  },
+  {
+    "hash": "fac1682506e8e9928095e0d05068f9c9fe8ba1b9",
+    "short": "fac16825",
+    "author": "Cooper Ross <cooper.ross.c@gmail.com>",
+    "date": "2026-12-29T16:12:57Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/fac1682506e8e9928095e0d05068f9c9fe8ba1b9",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/fac1682506e8e9928095e0d05068f9c9fe8ba1b9.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/fac1682506e8e9928095e0d05068f9c9fe8ba1b9.tar.gz"
+      }
+    ],
+    "message": "Close process token when large pages fail on Windows\n\nOn Windows, Stockfish opens the process token to try to enable large pages. If it doesn't get the privilege it returns early and never closes the token, so the handles leak every time the hash and threads are changed (fairly often). The path where large pages work already closes it.\n\nI saw this from the handle count on Windows 11 without the large page privilege. Setting Hash 100 times took master from 110 to 209 open handles, and with my fix it stays at 104.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7540\n\nNo functional change\n",
+    "subject": "Close process token when large pages fail on Windows"
+  },
+  {
+    "hash": "cd247f0a37a36333dd7d1010ca4d91a0f118f1e9",
+    "short": "cd247f0a",
+    "author": "Linmiao Xu <linmiao.xu@gmail.com>",
+    "date": "2026-12-29T16:12:29Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/cd247f0a37a36333dd7d1010ca4d91a0f118f1e9",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/cd247f0a37a36333dd7d1010ca4d91a0f118f1e9.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/cd247f0a37a36333dd7d1010ca4d91a0f118f1e9.tar.gz"
+      }
+    ],
+    "message": "Prefetch NNUE weight rows two tiles ahead on Apple Silicon\n\nSpeedup measured locally:\n```\nResult of  50 runs (apple-silicon, bench 16 1 13)\n========================================================\nbase (base_bdd7e18e  ) =    1939762  +/- 15742\ntest (test_b175abd2  ) =    1981477  +/- 14035\ndiff                   =     +41714  +/- 2608\n\nspeedup        = +0.0216 (+2.16%)\nP(speedup > 0) =  1.0000\n```\n\nPassed STC:\nhttps://tests.stockfishchess.org/tests/view/6b3194e89c2511510e77d441\nLLR: 2.93 (-2.94,2.94) <0.00,2.00>\nTotal: 12256 W: 3223 L: 2966 D: 6067\nPtnml(0-2): 6, 1204, 3460, 1443, 15\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7539\n\nNo functional change\n",
+    "subject": "Prefetch NNUE weight rows two tiles ahead on Apple Silicon"
+  },
+  {
+    "hash": "876cddc563348a91a73a2c5390a0fd23493ac7a2",
+    "short": "876cddc5",
+    "author": "FauziAkram <fauzi.dabat@hotmail.com>",
+    "date": "2026-12-29T16:12:06Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/876cddc563348a91a73a2c5390a0fd23493ac7a2",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/876cddc563348a91a73a2c5390a0fd23493ac7a2.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/876cddc563348a91a73a2c5390a0fd23493ac7a2.tar.gz"
+      }
+    ],
+    "message": "Inline single-use private `Network::initialize()` and drop dead `setp()`\n\n`Network::initialize()` is a leftover 1-line private wrapper called only from `Network::load(std::istream&)`. `MemoryBuffer` is strictly read-only (`std::istream`), so setting a writable put area with `setp()` is dead and misleading over read-only embedded data.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7536\n\nNo functional change\n",
+    "subject": "Inline single-use private `Network::initialize()` and drop dead `setp()`"
+  },
+  {
+    "hash": "bf80d08c23f7336458c7b0860f6424fd7c780df8",
+    "short": "bf80d08c",
+    "author": "Adwait Eklavya <195858085+awakedupex@users.noreply.github.com>",
+    "date": "2026-12-29T16:11:38Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/bf80d08c23f7336458c7b0860f6424fd7c780df8",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/bf80d08c23f7336458c7b0860f6424fd7c780df8.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/bf80d08c23f7336458c7b0860f6424fd7c780df8.tar.gz"
+      }
+    ],
+    "message": "Warn once in pyshbench when cpu affinity is unsupported\n\nOn platforms without cpu affinity support, such as macOS, `pyshbench.py` prints a \"could not pin\" warning for each engine on every run, which breaks up the results table:\n\n```\nIsolating engines per physical core\nCPU sets:\n  [0, 2, 4, 6, 8]\n  [1, 3, 5, 7, 9]\n...\nWarning: could not pin ./sf.base to cpus [0, 2, 4, 6, 8]: no cpu affinity support on this platform\nWarning: could not pin ./sf.test to cpus [1, 3, 5, 7, 9]: no cpu affinity support on this platform\n  1      1965164      1975032        +9868    +0.50%                  -\nWarning: could not pin ./sf.base to cpus [1, 3, 5, 7, 9]: no cpu affinity support on this platform\nWarning: could not pin ./sf.test to cpus [0, 2, 4, 6, 8]: no cpu affinity support on this platform\n  2      1975032      1965164        -9868    -0.50%                  -\n```\n\nIt also says the engines are isolated per physical core, although they run unpinned.\n\nThis prints one warning up front instead, and only shows the cpu sets if they are used:\n\n```\nWarning: no cpu affinity support on this platform, running unpinned\n...\n  1      1958176      1969381       +11205    +0.57%                  -\n  2      1956784      1969381       +12597    +0.64%                  -\n```\n\nTested on macOS (Apple silicon), running the engines both concurrently and sequentially. I have not run it on Linux or Windows. With a stubbed `os.sched_setaffinity`, the pin calls and the setup output are the same before and after the change.\n\nAlso adds me to AUTHORS, as asked of first-time contributors.\n\nFound and written with the help of Claude Code.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7535\n\nNo functional change\n",
+    "subject": "Warn once in pyshbench when cpu affinity is unsupported"
+  },
+  {
+    "hash": "d0fe93d0c82f4ad12e26c02c275633c9fb9ac212",
+    "short": "d0fe93d0",
+    "author": "Imran Zakirov <110032093+Imranqsl212@users.noreply.github.com>",
+    "date": "2026-12-29T16:05:36Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/d0fe93d0c82f4ad12e26c02c275633c9fb9ac212",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/d0fe93d0c82f4ad12e26c02c275633c9fb9ac212.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/d0fe93d0c82f4ad12e26c02c275633c9fb9ac212.tar.gz"
+      }
+    ],
+    "message": "Let GCC choose LTO parallelism for balanced builds on MSYS2\n\nReproduced #7223 with MSYS2 UCRT64 and native GCC. Limiting make to two jobs [still produced the warning](https://github.com/Imranqsl212/Stockfish/actions/runs/52101395358).\n\nUse `-flto=auto` at link time in the balanced GCC branch on `MINGW64_NT`. [GCC](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html) uses the make jobserver if available and otherwise selects the thread count automatically. This is already the [fallback for an unavailable jobserver](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.2.0/gcc/lto-wrapper.cc#L1698-L1709). The partitioning, single-partition builds and separate `COMP=mingw` path are unchanged.\n\n[Windows Server 2022 comparison](https://github.com/Imranqsl212/Stockfish/actions/runs/52107598930) with GNU Make 4.4.1 and GCC 16.2. The jobserver warnings went from 2 to 0 for both `make -j profile-build` and `make -j2 profile-build`, and from 1 to 0 for `make build`. The executable code section matched byte for byte within each pair. All seven builds including the `COMP=mingw` control passed bench 2753196.\n\nFixes #7223\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7530\n\nNo functional change\n",
+    "subject": "Let GCC choose LTO parallelism for balanced builds on MSYS2"
+  },
+  {
     "hash": "2d917461dfcfd24d128fab9c13b36e981d1b1cd7",
     "short": "2d917461",
     "author": "Fabian Fichter <ianfab@users.noreply.github.com>",
