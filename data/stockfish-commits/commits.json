@@ -1,5 +1,110 @@
 [
   {
+    "hash": "58bd5c3e123f6a4f3cbb68762375673b993d8c6d",
+    "short": "58bd5c3e",
+    "author": "Mugesh M <mugeshmuthuraj2006@gmail.com>",
+    "date": "2026-12-30T12:53:38Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/58bd5c3e123f6a4f3cbb68762375673b993d8c6d",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/58bd5c3e123f6a4f3cbb68762375673b993d8c6d.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/58bd5c3e123f6a4f3cbb68762375673b993d8c6d.tar.gz"
+      }
+    ],
+    "message": "Fix Zobrist key static_assert for MSVC 2022\n\n## Summary\nFix the `static_assert` least-significant-bit check in `src/position.cpp` so Visual Studio 2022 (MSVC 14.44 / `cl` 19.44.35230) compiles cleanly under `/WX`.\n\n## Context\n- Since `20584a02`, compiling `src/position.cpp` with MSVC 14.44 fails with `error C2131: expression did not evaluate to a constant` inside the nested range-for `static_assert` over `psq` (`out of range index 64; allowed range is 0 <= index < 16`). Upstream CI uses newer MSVC (14.52), so this regression was not caught there.\n- Replaces the nested range-for over `psq` with explicit `PIECE_NB` and `SQUARE_NB` index loops, matching the `static_assert` directly above it.\n- Adds `SarvethElionisAE5087` to `AUTHORS` (only present on this PR branch; not opened from `make-help-wasm`).\n\n## Verification\n- Compiled `src/position.cpp` with MSVC 14.44 using the CI flags including `/WX` (exit code 0, no warnings).\n- Full MSVC 14.44 build succeeded with 0 errors and 0 warnings.\n- Negative test with odd `psq` keys triggered `C2338` as expected.\n- Compared `clang-cl` object output before and after: byte-identical SHA-256.\n- Ran `clang-format` 19: 0 lines to change.\n- `git diff --check` clean; LF line endings preserved.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7550\n\nNo functional change\n",
+    "subject": "Fix Zobrist key static_assert for MSVC 2022"
+  },
+  {
+    "hash": "46043880d53f479463d50f88eb93913400035743",
+    "short": "46043880",
+    "author": "mstembera <5421953+mstembera@users.noreply.github.com>",
+    "date": "2026-12-30T12:53:04Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/46043880d53f479463d50f88eb93913400035743",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/46043880d53f479463d50f88eb93913400035743.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/46043880d53f479463d50f88eb93913400035743.tar.gz"
+      }
+    ],
+    "message": "Fix NNUE state after failed loads\n\n1. Mark the network as initialized only after successfully reading its parameters, preventing hashing of invalid or partially loaded data.\n2. Clear the cached network filename on load failure to prevent subsequent reloads of the previous network from being incorrectly skipped.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7549\n\nNo functional change\n",
+    "subject": "Fix NNUE state after failed loads"
+  },
+  {
+    "hash": "af27ffb2acb014672c0088001e56b9c5585698df",
+    "short": "af27ffb2",
+    "author": "ppigazzini <pasquale.pigazzini@gmail.com>",
+    "date": "2026-12-30T12:52:42Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/af27ffb2acb014672c0088001e56b9c5585698df",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/af27ffb2acb014672c0088001e56b9c5585698df.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/af27ffb2acb014672c0088001e56b9c5585698df.tar.gz"
+      }
+    ],
+    "message": "fix(engine): stop an endless search on ucinewgame or go\n\n'go infinite' or 'go ponder', followed by 'ucinewgame' or by another 'go', hung the engine. Both commands wait for the running search in the thread that reads the input, so the 'stop' that would end the search was never read, and neither was 'quit'.\n\nStop such a search before waiting for it. A search with a limit of its own still runs to that limit, so a script that sends 'go depth 20' followed by 'ucinewgame' gets the same result as before.\n\nThe added test hangs on master.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7548\n\nNo functional change\n",
+    "subject": "fix(engine): stop an endless search on ucinewgame or go"
+  },
+  {
+    "hash": "7a1e84b34423b00e2ece66b82298758654fb76bc",
+    "short": "7a1e84b3",
+    "author": "Viren6 <94880762+Viren6@users.noreply.github.com>",
+    "date": "2026-12-30T12:52:19Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/7a1e84b34423b00e2ece66b82298758654fb76bc",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/7a1e84b34423b00e2ece66b82298758654fb76bc.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/7a1e84b34423b00e2ece66b82298758654fb76bc.tar.gz"
+      }
+    ],
+    "message": "Make the lazy copies of the network without a data race\n\nThis patch comes from an LLM recursive improvement loop (https://github.com/official-rsi/rsi-chess).\n\nThe copies of the network for the other NUMA nodes are made by the first thread that asks for one. ensure_present() looks outside of the lock whether the copy is there, while another thread may just be writing it. That can happen when the option EvalFile names another network, because Engine::load_network() lets all threads clear their refresh tables at the same time, which needs the network. Now a flag of its own tells that a copy is complete.\n\nTo reproduce on Linux with at least 8 processors, with another network in src, for example https://data.stockfishchess.org/nn/nn-c4ea7c94357a.nnue:\n\n    make -j build ARCH=x86-64-avx2 sanitize=thread\n    (echo setoption name NumaPolicy value 0-1:2-3:4-5:6-7\n     echo setoption name Threads value 32\n     echo setoption name EvalFile value nn-c4ea7c94357a.nnue\n     sleep 10; echo quit) | setarch -R ./stockfish\n\nRuns in which the thread sanitizer reports a data race in ensure_present():\n\n    master        5 of 5\n    this patch    0 of 5\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7547\n\nNo functional change\n\nCo-authored-by: vondele <4202567+vondele@users.noreply.github.com>\n",
+    "subject": "Make the lazy copies of the network without a data race"
+  },
+  {
+    "hash": "18e20e16d9e2a304b0dec5b9bc566037bab5685e",
+    "short": "18e20e16",
+    "author": "Viren6 <94880762+Viren6@users.noreply.github.com>",
+    "date": "2026-12-30T12:51:54Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/18e20e16d9e2a304b0dec5b9bc566037bab5685e",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/18e20e16d9e2a304b0dec5b9bc566037bab5685e.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/18e20e16d9e2a304b0dec5b9bc566037bab5685e.tar.gz"
+      }
+    ],
+    "message": "Fix sharing of the network between different builds at the same path\n\nThis patch comes from an LLM recursive improvement loop (https://github.com/official-rsi/rsi-chess).\n\nSince f8b11a84 the shared network is found by a name instead of its content, so a build started at the same path as a different, still running one could take over its copy and silently evaluate with misplaced weights. #7534 added a hash of the weight layout to the name, which already cures the example below. That hash has to be extended by hand whenever the code stores something else differently. With the size and last modification time of the executable in the name, each build makes its own copy anyway, while processes of one executable still share one. On Windows, read the path with GetModuleFileNameW(), since an ANSI path cannot always be converted to a std::filesystem::path.\n\nTo reproduce with bdd7e18e, the commit before #7534, on Linux with a CPU that has AVX2:\n\n    cd src\n    make -j build ARCH=x86-64-sse41-popcnt avx2=yes && mv stockfish ../other\n    make clean && make -j build ARCH=x86-64-sse41-popcnt\n    sleep 60 | ./stockfish &\n    sleep 2; mv ../other stockfish; ./stockfish bench 16 1 10\n\nThe two builds differ only in avx2=yes, so their version and ARCH are the same. Nodes searched:\n\n    already running       started at the same path    bdd7e18e     master    this patch\n    nothing               either build                  555054     555054        555054\n    build without AVX2    build with AVX2              2125053     555054        555054\n    build with AVX2       build without AVX2           1608807     555054        555054\n\nThere is one copy per NUMA node, so both engines have to run on the same one.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7546\n\nNo functional change\n\nCo-authored-by: vondele <4202567+vondele@users.noreply.github.com>\n",
+    "subject": "Fix sharing of the network between different builds at the same path"
+  },
+  {
     "hash": "8af363cdd7d1376b8fb81211508ac7df50934bd3",
     "short": "8af363cd",
     "author": "Viren6 <94880762+Viren6@users.noreply.github.com>",
