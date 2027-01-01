@@ -1,5 +1,110 @@
 [
   {
+    "hash": "f520c97ee70bf4051529a365d5eee2303d0da3a9",
+    "short": "f520c97e",
+    "author": "Linmiao Xu <linmiao.xu@gmail.com>",
+    "date": "2027-01-01T09:08:12Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/f520c97ee70bf4051529a365d5eee2303d0da3a9",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/f520c97ee70bf4051529a365d5eee2303d0da3a9.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/f520c97ee70bf4051529a365d5eee2303d0da3a9.tar.gz"
+      }
+    ],
+    "message": "Prefetch quiet move histories before ProbCut\n\nSpeedup measured locally:\n```\nResult of  50 runs (apple-silicon, bench 16 1 13)\n========================================================\nbase (base_19005847  ) =    1782853  +/- 13596\ntest (test_9c205591  ) =    1794726  +/- 13375\ndiff                   =     +11873  +/- 869\n\nspeedup        = +0.0067 (+0.67%)\nP(speedup > 0) =  1.0000\n```\n\nPassed STC:\nhttps://tests.stockfishchess.org/tests/view/6b35e86e7628cc4accf9b231\nLLR: 2.95 (-2.94,2.94) <0.00,2.00>\nTotal: 56608 W: 14354 L: 14045 D: 28209\nPtnml(0-2): 43, 5606, 16701, 5907, 47\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7562\n\nNo functional change\n",
+    "subject": "Prefetch quiet move histories before ProbCut"
+  },
+  {
+    "hash": "b5c93a999446e9249dd6b55765ac9eb81e8bda68",
+    "short": "b5c93a99",
+    "author": "Linmiao Xu <linmiao.xu@gmail.com>",
+    "date": "2027-01-01T09:07:48Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/b5c93a999446e9249dd6b55765ac9eb81e8bda68",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/b5c93a999446e9249dd6b55765ac9eb81e8bda68.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/b5c93a999446e9249dd6b55765ac9eb81e8bda68.tar.gz"
+      }
+    ],
+    "message": "Consolidate NEON dot product helpers\n\nPassed non-regression STC:\nhttps://tests.stockfishchess.org/tests/view/6b31ec7d9c2511510e77d503\nLLR: 2.97 (-2.94,2.94) <-1.75,0.25>\nTotal: 80128 W: 20227 L: 20069 D: 39832\nPtnml(0-2): 62, 8186, 23415, 8334, 67\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7563\n\nNo functional change\n",
+    "subject": "Consolidate NEON dot product helpers"
+  },
+  {
+    "hash": "885b970bf58357c9edb99f6212970332f05f3ec5",
+    "short": "885b970b",
+    "author": "Snehank Labade <121185961+xSnehank@users.noreply.github.com>",
+    "date": "2027-01-01T09:07:27Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/885b970bf58357c9edb99f6212970332f05f3ec5",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/885b970bf58357c9edb99f6212970332f05f3ec5.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/885b970bf58357c9edb99f6212970332f05f3ec5.tar.gz"
+      }
+    ],
+    "message": "Simplify the multi-cut correction history bonus\n\nThe evaluation gap is positive here, so the lower clamp is redundant. Fold the two multipliers into 755/1024 and keep the old maximum of 274. The new bonus differs by at most one due to rounding.\n\nPassed STC:\nLLR: 2.93 (-2.94,2.94) <-1.75,0.25>\nTotal: 86400 W: 21648 L: 21490 D: 43262\nPtnml(0-2): 87, 9909, 23050, 10067, 87\nhttps://tests.stockfishchess.org/tests/view/6b302338f71068189eef2a2f\n\nPassed LTC:\nLLR: 2.94 (-2.94,2.94) <-1.75,0.25>\nTotal: 111462 W: 28092 L: 27970 D: 55400\nPtnml(0-2): 20, 11257, 33045, 11399, 10\nhttps://tests.stockfishchess.org/tests/view/6b35d3277628cc4accf9b1f2\n\nSTC ran on master 288d1d9f, before the current net, and LTC on master 19005847. The code change is the same after the rebase.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7560\n\nBench: 2828018\n",
+    "subject": "Simplify the multi-cut correction history bonus"
+  },
+  {
+    "hash": "d7cc41f6d013b16edaa30665f5f652aeeee6b856",
+    "short": "d7cc41f6",
+    "author": "FauziAkram <fauzi.dabat@hotmail.com>",
+    "date": "2027-01-01T09:07:06Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/d7cc41f6d013b16edaa30665f5f652aeeee6b856",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/d7cc41f6d013b16edaa30665f5f652aeeee6b856.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/d7cc41f6d013b16edaa30665f5f652aeeee6b856.tar.gz"
+      }
+    ],
+    "message": " Remove redundant AccumulatorStack::reset() call\n\n`AccumulatorStack()` already calls `reset()` unconditionally, so this duplicates the loop over all `MAX_PLY + 1` accumulator states (and `Eval::trace()` in `evaluate.cpp` already omits it).\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7559\n\nNo functional change\n",
+    "subject": "Remove redundant AccumulatorStack::reset() call"
+  },
+  {
+    "hash": "6eb009e944461d188d73264601c924f2ac49d1b3",
+    "short": "6eb009e9",
+    "author": "Andrey Osipov <blaketsk@gmail.com>",
+    "date": "2027-01-01T09:06:33Z",
+    "github_url": "https://github.com/official-stockfish/Stockfish/commit/6eb009e944461d188d73264601c924f2ac49d1b3",
+    "source_code": [
+      {
+        "label": "ZIP",
+        "type": "zip",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/6eb009e944461d188d73264601c924f2ac49d1b3.zip"
+      },
+      {
+        "label": "TAR.GZ",
+        "type": "tar.gz",
+        "url": "https://github.com/official-stockfish/Stockfish/archive/6eb009e944461d188d73264601c924f2ac49d1b3.tar.gz"
+      }
+    ],
+    "message": "Reject a NumaPolicy value with a malformed entry\n\nA custom NumaPolicy such as `0,zzz`, `0:zzz`, `0,3-1` or `0,1-2-3` was accepted: entries that are neither an index nor a range were skipped, so the engine silently used fewer processors than asked for. Only a value without a single readable entry was rejected. Now any malformed entry makes the value invalid, which since #7519 is a critical error. Empty entries, as in `0,,1` or `0::1`, are still skipped.\n\nstr_to_size_t accepted `0 zzz` as 0, because it only looked at the first character after the number. It now allows only whitespace there, and rejects a string without digits. The lists read from sysfs still skip the entries they cannot read.\n\nThe added tests fail on master.\n\nChecked on Linux x86-64 (GCC 15, `ARCH=x86-64-avx2`):\n\n- `tests/instrumented.py --none` and, with `sanitize=undefined debug=yes`, `--sanitizer-undefined`: 115 tests pass.\n- On master, each of the new values is accepted with `readyok`.\n- Still accepted: `0`, `0-1`, `0,1`, `0, 1`, `0,,1`, `0-1:2-3`, `0:1:2:3`, `0::1`, `0:`.\n- Bench unchanged: 2753196.\n- clang-format 20: no changes.\n\nFound and written with the help of Claude Code.\n\ncloses https://github.com/official-stockfish/Stockfish/pull/7553\n\nNo functional change\n",
+    "subject": "Reject a NumaPolicy value with a malformed entry"
+  },
+  {
     "hash": "69c51ed57190ebea7076a33e1caa447cf8fcb9bf",
     "short": "69c51ed5",
     "author": "Snehank Labade <121185961+xSnehank@users.noreply.github.com>",
